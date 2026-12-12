@@ -43,7 +43,7 @@
         2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>
         3. Claim rewards like 1000 PTS = 10 R$.
       </div>
-      <button id="wCloseBtn" class="btn btn-blue" type="button" onclick="document.getElementById('welcomeModal').style.display='none'">Get Started</button>
+      <button id="wCloseBtn" class="btn btn-blue" type="button" onclick="closeWelcome()">Get Started</button>
     </div>
   </div>
 
@@ -54,7 +54,7 @@
         <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button id="guideBtn" class="btn btn-gray" type="button" onclick="document.getElementById('welcomeModal').style.display='flex'">Guide</button>
+        <button id="guideBtn" class="btn btn-gray" type="button" onclick="openWelcome()">Guide</button>
         <button id="langBtn" class="btn btn-gray" type="button" onclick="toggleLang()">AR</button>
         <div id="ptsBadge" class="badge">0 PTS</div>
       </div>
@@ -169,6 +169,14 @@
     var savedUser = "";
     var lang = "en";
     var taskBusy = false;
+
+    function closeWelcome() {
+      document.getElementById("welcomeModal").style.display = "none";
+    }
+
+    function openWelcome() {
+      document.getElementById("welcomeModal").style.display = "flex";
+    }
 
     function updatePts() {
       document.getElementById("ptsBadge").textContent = points + (lang === "ar" ? " نقطة" : " PTS");
@@ -356,5 +364,4 @@
         document.getElementById("vidBtn").textContent = "Verify Video";
         document.getElementById("adLabel1").textContent = "Test Ad - Banner";
         document.getElementById("adLabel2").textContent = "Test Ad - Footer";
-        document.getElementById("demoTitle1").textContent = "RbxRush Creator Spotlight";
-        document.getElementById("demoSub1").textContent = "Non-intrusive bann
+        document.getElementById("demoTitle1").
