@@ -22,6 +22,59 @@
     .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #090d16; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .hint { font-size: 12px; color: #9ca3af; line-height: 1.6; margin-top: 6px; }
     .msg { font-size: 13px; color: #60a5fa; margin-top: 8px; }
+
+    /* Non-Intrusive Demo Ad Styling */
+    .ad-wrap {
+      background: #0d1526;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .ad-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .ad-label {
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .demo-ad-card {
+      min-height: 54px;
+      background: linear-gradient(90deg, #172554 0%, #0f172a 100%);
+      border: 1px solid #2563eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-ad-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #eff6ff;
+    }
+    .demo-ad-sub {
+      font-size: 11px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+    .demo-ad-tag {
+      font-size: 11px;
+      font-weight: bold;
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
     #welcomeModal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .modal-card { background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 18px; max-width: 420px; width: 100%; }
   </style>
@@ -123,9 +176,39 @@
       <div id="creatorMsg" class="msg"></div>
     </div>
 
+    <!-- Non-Intrusive Test Ad #1 -->
+    <div class="ad-wrap">
+      <div class="ad-top">
+        <span class="ad-label" id="adLabel1">Test Ad • Banner</span>
+        <span class="ad-label">320x50 Preview</span>
+      </div>
+      <div class="demo-ad-card">
+        <div>
+          <div class="demo-ad-title" id="demoTitle1">RbxRush Creator Spotlight</div>
+          <div class="demo-ad-sub" id="demoSub1">Non-intrusive banner placement preview</div>
+        </div>
+        <div class="demo-ad-tag" id="demoTag1">TEST AD</div>
+      </div>
+    </div>
+
     <div class="box">
       <h3 id="logH" style="margin:0;">Activity Log</h3>
       <div id="logBox" class="hint">No activity yet.</div>
+    </div>
+
+    <!-- Non-Intrusive Test Ad #2 -->
+    <div class="ad-wrap">
+      <div class="ad-top">
+        <span class="ad-label" id="adLabel2">Test Ad • Footer</span>
+        <span class="ad-label">Clean Placement</span>
+      </div>
+      <div class="demo-ad-card">
+        <div>
+          <div class="demo-ad-title" id="demoTitle2">Clean Footer Ad Slot</div>
+          <div class="demo-ad-sub" id="demoSub2">Keeps buttons clear and uncluttered</div>
+        </div>
+        <div class="demo-ad-tag" id="demoTag2">TEST AD</div>
+      </div>
     </div>
   </div>
 
@@ -289,6 +372,14 @@
         document.getElementById("vidDesc").placeholder = "وصف الفيديو مع #RbxRush";
         document.getElementById("vidViews").placeholder = "المشاهدات المؤكدة (مثال: 300)";
         document.getElementById("vidBtn").textContent = "فحص الفيديو";
+        document.getElementById("adLabel1").textContent = "إعلان تجريبي • بانر";
+        document.getElementById("adLabel2").textContent = "إعلان تجريبي • أسفل الصفحة";
+        document.getElementById("demoTitle1").textContent = "مساحة إعلانية تجريبية";
+        document.getElementById("demoSub1").textContent = "معاينة مكان إعلان غير مزعج على الجوال";
+        document.getElementById("demoTag1").textContent = "تجريبي";
+        document.getElementById("demoTitle2").textContent = "بانر سفلي هادئ";
+        document.getElementById("demoSub2").textContent = "مفصول عن الأزرار ولا يغطي المحتوى";
+        document.getElementById("demoTag2").textContent = "تجريبي";
         document.getElementById("logH").textContent = "سجل العمليات";
         if (document.getElementById("logBox").textContent === "No activity yet.") {
           document.getElementById("logBox").textContent = "لا توجد عمليات بعد.";
@@ -317,25 +408,4 @@
         document.getElementById("t1Val").textContent = "+25 PTS";
         document.getElementById("t1Btn").textContent = "Start";
         document.getElementById("rewardsH").textContent = "Rewards Store";
-        document.getElementById("r10Btn").textContent = "R$ Claim 10";
-        document.getElementById("r25Btn").textContent = "R$ Claim 25";
-        document.getElementById("r50Btn").textContent = "R$ Claim 50";
-        document.getElementById("rAppBtn").textContent = "R$ Claim";
-        document.getElementById("creatorH").textContent = "Content Creator";
-        document.getElementById("creatorHint").innerHTML = "Hashtag: <strong>#RbxRush</strong> — Mention RbxRush in caption. 100 views = 100 PTS.";
-        document.getElementById("vidUrl").placeholder = "Video URL";
-        document.getElementById("vidDesc").placeholder = "Video caption with #RbxRush";
-        document.getElementById("vidViews").placeholder = "Verified views (e.g. 300)";
-        document.getElementById("vidBtn").textContent = "Verify Video";
-        document.getElementById("logH").textContent = "Activity Log";
-        if (document.getElementById("logBox").textContent === "لا توجد عمليات بعد.") {
-          document.getElementById("logBox").textContent = "No activity yet.";
-        }
-      }
-      updatePts();
-    });
-
-    updatePts();
-  </script>
-</body>
-</html>
+        document.getElementByI
