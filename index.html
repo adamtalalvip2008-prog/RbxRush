@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RbxRush — نظام النقاط والمكافآت</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      background: #22c55e22;
+      color: #4ade80;
+      border: 1px solid #22c55e55;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-reward {
+      background: #22c55e;
+      color: #052e16;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+      margin-top: 8px;
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #93c5fd;
+    }
+    .log {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card header">
+      <div>
+        <h2 style="margin:0;">RbxRush</h2>
+        <small style="color:#94a3b8;">نموذج تجريبي لنظام النقاط</small>
+      </div>
+      <div class="badge" id="pointsBox">0 نقطة</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px 0;">المهام اليومية</h3>
+      <small style="color:#94a3b8;">أكمل المهمة لجمع النقاط (مؤقت اختبار 3 ثوانٍ)</small>
+
+      <div class="task">
+        <div>
+          <strong>مهمة اختبار سريع</strong><br>
+          <small style="color:#4ade80;">+15 نقطة</small>
+        </div>
+        <button class="btn-primary" id="task1Btn" onclick="startTask('task1Btn', 15, 'مهمة اختبار سريع')">ابدأ</button>
+      </div>
+
+      <div class="task">
+        <div>
+          <strong>مراجعة قسم المكافآت</strong><br>
+          <small style="color:#4ade80;">+10 نقاط</small>
+        </div>
+        <button class="btn-primary" id="task2Btn" onclick="startTask('task2Btn', 10, 'مراجعة قسم المكافآت')">ابدأ</button>
+      </div>
+
+      <div class="msg" id="statusMsg"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px 0;">طلب استبدال النقاط</h3>
+      <small style="color:#94a3b8;">الحد الأدنى للاستبدال: 50 نقطة</small>
+      <input type="text" id="usernameInput" placeholder="اكتب اسم المستخدم أو المعرف" />
+      <button class="btn-reward" onclick="requestReward()">إرسال طلب استبدال (50 نقطة)</button>
+      <div class="msg" id="rewardMsg"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px 0;">سجل العمليات</h3>
+      <div class="log" id="historyLog">لا توجد عمليات بعد.</div>
+    </div>
+  </div>
+
+  <script>
+    let points = Number(localStorage.getItem("rbxrush_points") || 0);
+    let history = JSON.parse(localStorage.getItem("rbxrush_history") || "[]");
+
+    function render() {
+      document.getElementById("pointsBox").textContent = points + " نقطة";
+      const logEl = document.getElementById("historyLog");
+      if (history.length === 0) {
+        logEl.textContent = "لا توجد عمليات بعد.";
+      } else {
+        logEl.innerHTML = history.slice(0, 6).map(item => "• " + item).join("<br>");
+      }
+      localStorage.setItem("rbxrush_points", String(points));
+      localStorage.setItem("rbxrush_history", JSON.stringify(history));
+    }
+
+    function startTask(btnId, reward, title) {
+      const btn = document.getElementById(btnId);
+      const status = document.getElementById("statusMsg");
+      btn.disabled = true;
+      let sec = 3;
+      btn.textContent = sec + "ث";
+      status.textContent = "جاري التحقق من إتمام: " + title + "...";
+
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          btn.textContent = sec + "ث";
+        } else {
+          clearInterval(timer);
+          points += reward;
+          history.unshift("ربحت +" + reward + " نقطة من: " + title);
+          btn.textContent = "ابدأ";
+          btn.disabled = false;
+          status.textContent = "تمت إضافة +" + reward + " نقطة إلى رصيدك.";
+          render();
+        }
+      }, 1000);
+    }
+
+    function requestReward() {
+      const user = document.getElementById("usernameInput").value.trim();
+      const rewardMsg = document.getElementById("rewardMsg");
+      if (!user) {
+        rewardMsg.textContent = "اكتب اسم المستخدم أولاً.";
+        return;
+      }
+      if (points < 50) {
+        rewardMsg.textContent = "رصيدك الحالي " + points + " نقطة؛ تحتاج إلى 50 نقطة على الأقل.";
+        return;
+      }
+      points -= 50;
+      history.unshift("طلب استبدال (50 نقطة) للحساب: " + user + " — قيد المراجعة");
+      rewardMsg.textContent = "تم تسجيل طلب الاستبدال بنجاح وخصم 50 نقطة.";
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
