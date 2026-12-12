@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RbxRush v2.1 — المكافآت وصناع المحتوى</title>
+  <title>RbxRush v2.2 — المكافآت وصناع المحتوى</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0b1120; color: #f8fafc; padding: 14px; }
@@ -57,7 +57,7 @@
       margin-top: 10px;
     }
     .btn-blue { background: #2563eb; color: #fff; }
-    .btn-green { background: #22c55e; color: #052e16; }
+    .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
     .btn-amber { background: #f59e0b; color: #1c1917; }
     .avatar-box {
       display: none;
@@ -70,8 +70,8 @@
       margin-top: 10px;
     }
     .avatar-box img {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border-radius: 12px;
       object-fit: cover;
       background: #1e293b;
@@ -121,8 +121,9 @@
 
     <div class="card">
       <h3 style="margin:0 0 4px 0;">الحساب وتأكيد اسم المستخدم في روبلوكس</h3>
-      <small style="color:#94a3b8;">اكتب اسم حسابك في Roblox لعرض صورته الحقيقية وتأكيده قبل الاستبدال</small>
-      <input type="text" id="accountUsername" placeholder="مثال: اسم حسابك في Roblox" />
+      <small style="color:#94a3b8;">اكتب اسم حسابك (Username) أو رقم الـ ID لعرض صورته وتأكيده قبل الاستبدال</small>
+      <input type="text" id="accountUsername" placeholder="اكتب اسم حسابك في Roblox (مثال: username)" />
+      <input type="number" id="accountUserId" placeholder="اختياري: رقم User ID في Roblox إذا حجبت الشبكة البحث بالاسم" />
       <button class="action btn-blue" id="fetchBtn" onclick="checkAndSaveUser()">جلب صورة حساب روبلوكس</button>
 
       <div class="avatar-box" id="avatarBox">
@@ -234,9 +235,11 @@
     function render() {
       document.getElementById("pointsDisplay").textContent = state.points + " نقطة";
       document.getElementById("userLabel").textContent = state.username
-        ? ("الحساب: " + state.username + (state.verified ? " (مؤكد)" : " (غير مؤكد)"))
+        ? ("الحساب: @" + state.username + (state.verified ? " (مؤكد)" : " (غير مؤكد)"))
         : "حساب ضيف — احفظ اسم حسابك في روبلوكس";
-      document.getElementById("savedNamePreview").textContent = state.username || "لم يُحدد بعد";
+      document.getElementById("savedNamePreview").textContent = state.username
+        ? ("@" + state.username + (state.userId ? ` [ID: ${state.userId}]` : ""))
+        : "لم يُحدد بعد";
       if (state.username && !document.getElementById("accountUsername").value) {
         document.getElementById("accountUsername").value = state.username;
       }
@@ -254,76 +257,106 @@
       });
     }
 
-    async function fetchJsonWithFallback(directUrl, proxyUrl, options) {
-      try {
-        const res = await fetch(directUrl, options);
-        if (res.ok) return await res.json();
-      } catch (_) {}
-      const resProxy = await fetch(proxyUrl, options);
-      if (!resProxy.ok) throw new Error("تعذر الوصول لبيانات روبلوكس");
-      return await resProxy.json();
+    async function tryFetchJson(url, options) {
+      const res = await fetch(url, options);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    async function lookupRobloxUserId(username) {
+      const body = JSON.stringify({ usernames: [username], excludeBannedUsers: false });
+      const endpoints = [
+        {
+          url: "https://users.roproxy.com/v1/usernames/users",
+          opts: { method: "POST", headers: { "Content-Type": "application/json" }, body }
+        },
+        {
+          url: "https://corsproxy.io/?" + encodeURIComponent("https://users.roblox.com/v1/usernames/users"),
+          opts: { method: "POST", headers: { "Content-Type": "application/json" }, body }
+        },
+        {
+          url: "https://users.roblox.com/v1/usernames/users",
+          opts: { method: "POST", headers: { "Content-Type": "application/json" }, body }
+        }
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const data = await tryFetchJson(ep.url, ep.opts);
+          if (data && Array.isArray(data.data) && data.data[0] && data.data[0].id) {
+            return data.data[0];
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function lookupRobloxAvatar(userId) {
+      const target = `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`;
+      const proxyTarget = `https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`;
+      const corsProxy = `https://corsproxy.io/?` + encodeURIComponent(target);
+
+      for (const u of [proxyTarget, corsProxy, target]) {
+        try {
+          const data = await tryFetchJson(u);
+          const item = data && Array.isArray(data.data) && data.data[0];
+          if (item && item.imageUrl) return item.imageUrl;
+        } catch (_) {}
+      }
+      return `https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`;
     }
 
     async function checkAndSaveUser() {
       const name = document.getElementById("accountUsername").value.trim();
+      const manualIdRaw = document.getElementById("accountUserId").value.trim();
       const msg = document.getElementById("userMsg");
       const btn = document.getElementById("fetchBtn");
 
-      if (!name) {
-        msg.textContent = "اكتب اسم المستخدم في روبلوكس أولاً.";
+      if (!name && !manualIdRaw) {
+        msg.textContent = "اكتب اسم المستخدم في روبلوكس أو رقم الـ User ID أولاً.";
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "جاري البحث في روبلوكس...";
-      msg.textContent = "يتم التحقق من الحساب وجلب صورة الأفاتار...";
+      btn.textContent = "جاري جلب الصورة...";
+      msg.textContent = "يتم البحث عن الحساب وجلب صورة الأفاتار...";
 
       try {
-        const userPayload = await fetchJsonWithFallback(
-          "https://users.roblox.com/v1/usernames/users",
-          "https://users.roproxy.com/v1/usernames/users",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ usernames: [name], excludeBannedUsers: false })
+        let userId = manualIdRaw ? Number(manualIdRaw) : null;
+        let resolvedName = name || ("User_" + userId);
+        let displayName = resolvedName;
+
+        if (!userId && name) {
+          const foundUser = await lookupRobloxUserId(name);
+          if (!foundUser) {
+            document.getElementById("avatarBox").style.display = "none";
+            msg.textContent = "تعذر جلب الحساب بالاسم حالياً بسبب حجب الشبكة أو عدم تطابق الاسم. جرّب إدخال رقم (User ID) الحساب في الخانة الثانية ثم اضغط الزر.";
+            return;
           }
-        );
-
-        const foundUser = userPayload && userPayload.data && userPayload.data[0];
-        if (!foundUser || !foundUser.id) {
-          document.getElementById("avatarBox").style.display = "none";
-          msg.textContent = "لم يتم العثور على حساب بهذا الاسم في روبلوكس. تأكد من كتابة اسم المستخدم (Username) بشكل صحيح.";
-          return;
+          userId = foundUser.id;
+          resolvedName = foundUser.name;
+          displayName = foundUser.displayName || foundUser.name;
         }
 
-        const userId = foundUser.id;
-        const thumbPayload = await fetchJsonWithFallback(
-          `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`,
-          `https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`
-        );
-
-        const thumbData = thumbPayload && thumbPayload.data && thumbPayload.data[0];
-        const avatarUrl = (thumbData && thumbData.imageUrl) || "";
-
-        if (!avatarUrl) {
-          msg.textContent = "تم العثور على الحساب ولكن تعذر تحميل صورة الأفاتار حالياً.";
-          return;
-        }
-
+        const avatarUrl = await lookupRobloxAvatar(userId);
         pendingAccount = {
-          username: foundUser.name,
-          displayName: foundUser.displayName || foundUser.name,
+          username: resolvedName,
+          displayName: displayName,
           userId: userId,
           avatarUrl: avatarUrl
         };
 
-        document.getElementById("avatarImg").src = avatarUrl;
-        document.getElementById("avatarName").textContent = `${pendingAccount.displayName} (@${pendingAccount.username})`;
+        const imgEl = document.getElementById("avatarImg");
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = `https://www.roblox.com/headshot-thumbnail/image?userId=${userId}&width=150&height=150&format=png`;
+        };
+        imgEl.src = avatarUrl;
+
+        document.getElementById("avatarName").textContent = `${displayName} (@${resolvedName})`;
         document.getElementById("avatarHint").textContent = `ID: ${userId} — تأكد أن هذه صورة حسابك ثم اضغط تأكيد الحساب`;
         document.getElementById("avatarBox").style.display = "flex";
-        msg.textContent = "تم جلب صورة حساب روبلوكس بنجاح؛ اضغط «تأكيد الحساب» لاعتماده.";
-      } catch (err) {
-        msg.textContent = "حدث خطأ أثناء الاتصال بخدمة روبلوكس. حاول مرة أخرى بعد قليل.";
+        msg.textContent = "تم تجهيز بطاقة الحساب؛ اضغط «تأكيد الحساب» لحفظه.";
       } finally {
         btn.disabled = false;
         btn.textContent = "جلب صورة حساب روبلوكس";
@@ -338,8 +371,8 @@
       state.verified = true;
       saveState();
       document.getElementById("avatarBox").style.display = "none";
-      document.getElementById("userMsg").textContent = `تم تأكيد وحفظ حساب روبلوكس: @${state.username}`;
-      addLog(`تم تأكيد حساب روبلوكس: @${state.username}`);
+      document.getElementById("userMsg").textContent = `تم تأكيد وحفظ الحساب: @${state.username}`;
+      addLog(`تم تأكيد الحساب: @${state.username}`);
     }
 
     function runQuickTask() {
