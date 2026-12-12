@@ -1,215 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RbxRush Hub</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 14px; background: #090714; color: #f5f3ff; }
-    .container { max-width: 540px; margin: 0 auto; }
-    .box { background: #141026; border: 1px solid #2b2250; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-weight: bold; font-size: 19px; letter-spacing: 0.3px; }
-    .badge { background: #062e2b; color: #5eead4; border: 1px solid #14b8a6; padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px; }
-    .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .btn-accent { background: linear-gradient(90deg, #7c3aed, #06b6d4); color: #fff; width: 100%; margin-top: 8px; }
-    .btn-teal { background: #14b8a6; color: #042f2e; }
-    .btn-gray { background: #1e1838; color: #ede9fe; border: 1px solid #382c68; }
-    .btn-sm { padding: 7px 10px; font-size: 12px; }
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .tab { background: #141026; color: #a78bfa; border: 1px solid #2b2250; padding: 10px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 12px; }
-    .tab.active { background: linear-gradient(90deg, #7c3aed, #0891b2); color: #fff; border-color: #a78bfa; }
-    .game-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .g-pick { background: #0c0918; color: #c4b5fd; border: 1px solid #2b2250; padding: 8px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 11px; }
-    .g-pick.active { background: #2e1065; color: #fff; border-color: #8b5cf6; }
-    input, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #382c68; background: #0c0918; color: #fff; font-size: 14px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0c0918; border: 1px solid #261e47; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    .hint { font-size: 12px; color: #b7aed6; line-height: 1.6; margin-top: 6px; }
-    .msg { font-size: 13px; color: #22d3ee; margin-top: 8px; }
-    .prog-wrap { width: 100%; height: 8px; background: #241b44; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #14b8a6); transition: width 0.25s ease; }
-    .arena { position: relative; min-height: 170px; background: #0c0918; border: 1px solid #332761; border-radius: 12px; margin-top: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; }
-    .target { position: absolute; width: 44px; height: 44px; border-radius: 999px; border: 2px solid #67e8f9; background: #7c3aed; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; display: none; }
-    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 300px; margin-top: 10px; }
-    .mini-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid #4c1d95; background: #1e163b; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .prompt-box { font-size: 15px; font-weight: bold; color: #f5f3ff; text-align: center; }
-    .ad-wrap { background: #110d22; border: 1px solid #2b2250; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
-    .ad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .ad-label { font-size: 10px; letter-spacing: 0.6px; color: #8b7fb8; text-transform: uppercase; }
-    .demo-ad-card { min-height: 54px; background: linear-gradient(90deg, #2e1065 0%, #0f172a 100%); border: 1px solid #7c3aed; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .demo-ad-title { font-size: 13px; font-weight: bold; color: #faf5ff; }
-    .demo-ad-sub { font-size: 11px; color: #c4b5fd; margin-top: 2px; }
-    .demo-ad-tag { font-size: 11px; font-weight: bold; color: #99f6e4; background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(94, 234, 212, 0.4); padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
-    #welcomeModal { position: fixed; inset: 0; background: rgba(5, 3, 12, 0.85); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .modal-card { background: #141026; border: 1px solid #4c1d95; border-radius: 16px; padding: 18px; max-width: 430px; width: 100%; }
-  </style>
-</head>
-<body>
-  <div id="welcomeModal">
-    <div class="modal-card">
-      <h2 id="wTitle" style="margin-top:0;">Welcome to RbxRush</h2>
-      <p id="wDesc" class="hint">Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.</p>
-      <div id="wSteps" class="hint">
-        1. Enter your Roblox username or User ID and tap Confirm.<br>
-        2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>
-        3. Claim rewards when your balance reaches the required points.
-      </div>
-      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">Get Started</button>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="box top">
-      <div>
-        <div class="brand">RbxRush <span style="color:#22d3ee;">HUB</span></div>
-        <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
-      </div>
-      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">Guide</button>
-        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">AR</button>
-        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">Reset</button>
-        <div id="ptsBadge" class="badge">0 PTS</div>
-      </div>
-    </div>
-
-    <div class="box">
-      <div class="top">
-        <h3 id="accTitle" style="margin:0;">Player Card</h3>
-        <span id="goalText" class="hint" style="margin:0;">Goal: 0 / 1000 PTS</span>
-      </div>
-      <div class="prog-wrap">
-        <div id="goalBar" class="prog-fill"></div>
-      </div>
-      <div id="accHint" class="hint">Enter your username or User ID (no password required).</div>
-      <input id="userInp" type="text" placeholder="Roblox Username">
-      <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
-      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">Confirm Account</button>
-      <div id="accMsg" class="msg"></div>
-    </div>
-
-    <div class="tabs">
-      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">Tasks</button>
-      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">Games</button>
-      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">Rewards</button>
-      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">Creator</button>
-    </div>
-
-    <div id="secTasks" class="box">
-      <h3 id="tasksH" style="margin:0;">Quick Tasks</h3>
-      <div class="row">
-        <div>
-          <div id="t1Name" style="font-weight:bold;">Quick Task (3s)</div>
-          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 PTS</div>
-        </div>
-        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">Start</button>
-      </div>
-      <div id="taskMsg" class="msg"></div>
-    </div>
-
-    <div id="secGames" class="box" style="display:none;">
-      <div class="top">
-        <h3 id="gamesH" style="margin:0;">Arcade Games</h3>
-        <span id="gameScoreLbl" class="badge">Score: 0</span>
-      </div>
-
-      <div class="game-picker">
-        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">Reflex Tap</button>
-        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">Number Rush</button>
-        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">Color Match</button>
-      </div>
-
-      <div id="gamesHint" class="hint">Tap moving targets before time runs out. 5+ hits = +15 PTS.</div>
-
-      <div class="arena" id="gameArena">
-        <button id="targetBtn" class="target" type="button" onclick="hitTarget()">TAP</button>
-        <div id="miniPrompt" class="prompt-box" style="display:none;"></div>
-        <div id="miniGrid" class="mini-grid" style="display:none;"></div>
-      </div>
-
-      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">Start Round</button>
-      <div id="gameMsg" class="msg"></div>
-    </div>
-
-    <div id="secRewards" class="box" style="display:none;">
-      <h3 id="rewardsH" style="margin:0;">Rewards Store</h3>
-      <div class="row">
-        <div>
-          <div style="font-weight:bold;">10 Robux</div>
-          <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
-        </div>
-        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
-      </div>
-      <div class="row">
-        <div>
-          <div style="font-weight:bold;">25 Robux</div>
-          <div class="hint" style="color:#fbbf24; margin:0;">2400 PTS</div>
-        </div>
-        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2400)">Claim 25</button>
-      </div>
-      <div class="row">
-        <div>
-          <div style="font-weight:bold;">50 Robux</div>
-          <div class="hint" style="color:#fbbf24; margin:0;">4600 PTS</div>
-        </div>
-        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 4600)">Claim 50</button>
-      </div>
-      <div class="row">
-        <div>
-          <div style="font-weight:bold;">App Bonus</div>
-          <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
-        </div>
-        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
-      </div>
-      <div id="rewardMsg" class="msg"></div>
-    </div>
-
-    <div id="secCreator" class="box" style="display:none;">
-      <h3 id="creatorH" style="margin:0;">Content Creator</h3>
-      <div id="creatorHint" class="hint">Include <strong>#RbxRush</strong> and mention RbxRush. 100 views = 100 PTS (max 1000 PTS).</div>
-      <input id="vidUrl" type="text" placeholder="https://...">
-      <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
-      <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
-      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">Verify Video</button>
-      <div id="creatorMsg" class="msg"></div>
-    </div>
-
-    <div class="ad-wrap">
-      <div class="ad-top">
-        <span class="ad-label" id="adLabel1">Test Ad - Banner</span>
-        <span class="ad-label">320x50 Preview</span>
-      </div>
-      <div class="demo-ad-card">
-        <div>
-          <div class="demo-ad-title" id="demoTitle1">RbxRush Creator Spotlight</div>
-          <div class="demo-ad-sub" id="demoSub1">Non-intrusive banner placement preview</div>
-        </div>
-        <div class="demo-ad-tag" id="demoTag1">TEST AD</div>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3 id="logH" style="margin:0;">Activity Log</h3>
-      <div id="logBox" class="hint">No activity yet.</div>
-    </div>
-
-    <div class="ad-wrap">
-      <div class="ad-top">
-        <span class="ad-label" id="adLabel2">Test Ad - Footer</span>
-        <span class="ad-label">Clean Placement</span>
-      </div>
-      <div class="demo-ad-card">
-        <div>
-          <div class="demo-ad-title" id="demoTitle2">Clean Footer Ad Slot</div>
-          <div class="demo-ad-sub" id="demoSub2">Keeps buttons clear and uncluttered</div>
-        </div>
-        <div class="demo-ad-tag" id="demoTag2">TEST AD</div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    var STORAGE_KEY = "rbxrush_hub_state_v2";
+    var STORAGE_KEY = "rbxrush_hub_state_v3";
     var points = 0;
     var savedUser = "";
     var savedId = "";
@@ -221,6 +11,8 @@
     var gameActive = false;
     var gameScore = 0;
     var expectedAnswer = "";
+    var xoCells = ["", "", "", "", "", "", "", "", ""];
+    var xoOver = false;
     var moveIv = null;
     var endTimer = null;
 
@@ -305,6 +97,7 @@
       document.getElementById("tabGames").className = "tab" + (which === "games" ? " active" : "");
       document.getElementById("tabRewards").className = "tab" + (which === "rewards" ? " active" : "");
       document.getElementById("tabCreator").className = "tab" + (which === "creator" ? " active" : "");
+      if (which === "rewards") updateSliderUI();
     }
 
     function renderAccountStatus() {
@@ -374,10 +167,14 @@
         hint.textContent = ar
           ? "اختر الرقم المطلوب بسرعة في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
           : "Tap the requested number in 8s. 4+ right picks = +20 PTS.";
-      } else {
+      } else if (selectedGame === "color") {
         hint.textContent = ar
           ? "اختر الزر المطابق للون المطلوب في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
           : "Tap the button matching the target color in 8s. 4+ right picks = +20 PTS.";
+      } else {
+        hint.textContent = ar
+          ? "العب دورك بعلامة X ضد النظام (O). الفوز = +25 نقطة."
+          : "Play as X against the bot (O). Win = +25 PTS.";
       }
     }
 
@@ -387,9 +184,11 @@
       document.getElementById("pickReflex").className = "g-pick" + (g === "reflex" ? " active" : "");
       document.getElementById("pickNumber").className = "g-pick" + (g === "number" ? " active" : "");
       document.getElementById("pickColor").className = "g-pick" + (g === "color" ? " active" : "");
+      document.getElementById("pickXo").className = "g-pick" + (g === "xo" ? " active" : "");
       document.getElementById("targetBtn").style.display = "none";
       document.getElementById("miniPrompt").style.display = "none";
       document.getElementById("miniGrid").style.display = "none";
+      document.getElementById("xoBoard").style.display = "none";
       gameScore = 0;
       updateGameScoreLabel();
       updateGameHint();
@@ -446,9 +245,7 @@
 
       var prompt = document.getElementById("miniPrompt");
       prompt.style.display = "block";
-      prompt.textContent = ar
-        ? "اختر اللون: " + targetColor.ar
-        : "Pick Color: " + targetColor.en;
+      prompt.textContent = ar ? "اختر اللون: " + targetColor.ar : "Pick Color: " + targetColor.en;
 
       var grid = document.getElementById("miniGrid");
       grid.style.display = "grid";
@@ -477,8 +274,96 @@
       if (mode === "color") setupColorRound();
     }
 
+    function checkXoWinner(board) {
+      var lines = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      for (var i = 0; i < lines.length; i++) {
+        var a = lines[i][0], b = lines[i][1], c = lines[i][2];
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+      }
+      var full = true;
+      for (var j = 0; j < board.length; j++) {
+        if (!board[j]) full = false;
+      }
+      return full ? "DRAW" : null;
+    }
+
+    function renderXoBoard() {
+      var boardEl = document.getElementById("xoBoard");
+      boardEl.style.display = "grid";
+      boardEl.innerHTML = "";
+      for (var i = 0; i < 9; i++) {
+        (function (idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "xo-cell";
+          btn.textContent = xoCells[idx];
+          btn.style.color = xoCells[idx] === "X" ? "#22d3ee" : "#f472b6";
+          btn.onclick = function () { handleXoClick(idx); };
+          boardEl.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function finishXoGame(result) {
+      var ar = lang === "ar";
+      xoOver = true;
+      gameActive = false;
+      document.getElementById("startGameBtn").disabled = false;
+      if (result === "X") {
+        gameScore = 1;
+        updateGameScoreLabel();
+        points = points + 25;
+        updatePts();
+        var winTxt = ar ? "مبروك! فزت في X و O (+25 نقطة)" : "You won X & O! (+25 PTS)";
+        document.getElementById("gameMsg").textContent = winTxt;
+        addLog(winTxt);
+      } else if (result === "O") {
+        document.getElementById("gameMsg").textContent = ar ? "فاز النظام (O). جرّب جولة أخرى!" : "Bot (O) won. Try another round!";
+      } else {
+        document.getElementById("gameMsg").textContent = ar ? "تعادل! العب مرة أخرى للفوز." : "Draw! Play again to win.";
+      }
+    }
+
+    function handleXoClick(idx) {
+      if (!gameActive || selectedGame !== "xo" || xoOver || xoCells[idx]) return;
+      xoCells[idx] = "X";
+      renderXoBoard();
+      var res = checkXoWinner(xoCells);
+      if (res) {
+        finishXoGame(res);
+        return;
+      }
+      var empty = [];
+      for (var i = 0; i < xoCells.length; i++) {
+        if (!xoCells[i]) empty.push(i);
+      }
+      if (empty.length > 0) {
+        var botPick = empty[Math.floor(Math.random() * empty.length)];
+        xoCells[botPick] = "O";
+        renderXoBoard();
+        var res2 = checkXoWinner(xoCells);
+        if (res2) finishXoGame(res2);
+      }
+    }
+
+    function setupXoRound() {
+      xoCells = ["", "", "", "", "", "", "", "", ""];
+      xoOver = false;
+      var prompt = document.getElementById("miniPrompt");
+      prompt.style.display = "block";
+      prompt.textContent = lang === "ar" ? "دورك (X) ضد (O)" : "Your Turn (X) vs (O)";
+      renderXoBoard();
+    }
+
     function startGame() {
       if (gameActive) return;
+      if (moveIv) clearInterval(moveIv);
+      if (endTimer) clearTimeout(endTimer);
+
       var ar = lang === "ar";
       gameActive = true;
       gameScore = 0;
@@ -488,6 +373,12 @@
       document.getElementById("targetBtn").style.display = "none";
       document.getElementById("miniPrompt").style.display = "none";
       document.getElementById("miniGrid").style.display = "none";
+      document.getElementById("xoBoard").style.display = "none";
+
+      if (selectedGame === "xo") {
+        setupXoRound();
+        return;
+      }
 
       if (selectedGame === "reflex") {
         placeTarget();
@@ -524,6 +415,19 @@
           document.getElementById("gameMsg").textContent = loseTxt;
         }
       }, 8000);
+    }
+
+    function updateSliderUI() {
+      var val = parseInt(document.getElementById("rbxSlider").value || "10", 10);
+      var cost = val * 100;
+      document.getElementById("sliderRobuxLbl").textContent = val + " R$";
+      document.getElementById("sliderCostLbl").textContent = (lang === "ar" ? "التكلفة: " : "Cost: ") + cost + (lang === "ar" ? " نقطة" : " PTS");
+    }
+
+    function claimSliderRobux() {
+      var val = parseInt(document.getElementById("rbxSlider").value || "10", 10);
+      if (isNaN(val) || val < 10 || val > 10000) return;
+      doRedeem(val + " R$", val * 100);
     }
 
     function doRedeem(item, cost) {
@@ -573,6 +477,10 @@
     }
 
     function resetSession() {
+      if (moveIv) clearInterval(moveIv);
+      if (endTimer) clearTimeout(endTimer);
+      gameActive = false;
+      document.getElementById("startGameBtn").disabled = false;
       points = 0;
       savedUser = "";
       savedId = "";
@@ -603,8 +511,8 @@
         ? "العب ألعابا سريعة وأنجز المهام وتابع نقاطك ومكافآتك بوضوح."
         : "Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.";
       document.getElementById("wSteps").innerHTML = ar
-        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو الألعاب المصغّرة أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت عند الوصول للنقاط المطلوبة."
-        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>3. Claim rewards when your balance reaches the required points.";
+        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو الألعاب المصغّرة أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت الجاهزة أو عبر شريط 10 إلى 10,000 روبوكس."
+        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>3. Claim rewards using presets or the 10–10,000 Robux slider.";
       document.getElementById("wCloseBtn").textContent = ar ? "ابدأ الآن" : "Get Started";
       document.getElementById("accTitle").textContent = ar ? "بطاقة اللاعب" : "Player Card";
       document.getElementById("accHint").textContent = ar
@@ -625,8 +533,11 @@
       document.getElementById("pickReflex").textContent = ar ? "ضغط سريع" : "Reflex Tap";
       document.getElementById("pickNumber").textContent = ar ? "سباق الأرقام" : "Number Rush";
       document.getElementById("pickColor").textContent = ar ? "مطابقة الألوان" : "Color Match";
+      document.getElementById("pickXo").textContent = ar ? "إكس أو (X & O)" : "X & O";
       document.getElementById("startGameBtn").textContent = ar ? "ابدأ الجولة" : "Start Round";
       document.getElementById("rewardsH").textContent = ar ? "متجر المكافآت" : "Rewards Store";
+      document.getElementById("sliderTitle").textContent = ar ? "شريط تحديد روبوكس (10 - 10,000)" : "Custom Robux Slider (10 - 10,000)";
+      document.getElementById("claimSliderBtn").textContent = ar ? "طلب الكمية المحددة" : "Claim Custom Robux";
       document.getElementById("r10Btn").textContent = ar ? "طلب 10" : "Claim 10";
       document.getElementById("r25Btn").textContent = ar ? "طلب 25" : "Claim 25";
       document.getElementById("r50Btn").textContent = ar ? "طلب 50" : "Claim 50";
@@ -648,6 +559,7 @@
       document.getElementById("demoSub2").textContent = ar ? "مفصول عن الأزرار ولا يغطي المحتوى" : "Keeps buttons clear and uncluttered";
       document.getElementById("demoTag2").textContent = ar ? "تجريبي" : "TEST AD";
       document.getElementById("logH").textContent = ar ? "سجل العمليات" : "Activity Log";
+      updateSliderUI();
       updateGameHint();
       updateGameScoreLabel();
       renderAccountStatus();
