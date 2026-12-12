@@ -43,7 +43,7 @@
         2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>
         3. Claim rewards like 1000 PTS = 10 R$.
       </div>
-      <button id="wCloseBtn" class="btn btn-blue" type="button">Get Started</button>
+      <button id="wCloseBtn" class="btn btn-blue" type="button" onclick="document.getElementById('welcomeModal').style.display='none'">Get Started</button>
     </div>
   </div>
 
@@ -51,11 +51,11 @@
     <div class="box top">
       <div>
         <div style="font-weight:bold; font-size:18px;">RbxRush <span style="color:#60a5fa;">R$</span></div>
-        <div id="accStatus" class="hint" style="margin:0;">Guest Account • JS Loading...</div>
+        <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button id="guideBtn" class="btn btn-gray" type="button">Guide</button>
-        <button id="langBtn" class="btn btn-gray" type="button">AR</button>
+        <button id="guideBtn" class="btn btn-gray" type="button" onclick="document.getElementById('welcomeModal').style.display='flex'">Guide</button>
+        <button id="langBtn" class="btn btn-gray" type="button" onclick="toggleLang()">AR</button>
         <div id="ptsBadge" class="badge">0 PTS</div>
       </div>
     </div>
@@ -65,14 +65,14 @@
       <div id="accHint" class="hint">Enter your username or User ID and confirm once for redemption.</div>
       <input id="userInp" type="text" placeholder="Roblox Username">
       <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
-      <button id="confirmAccBtn" class="btn btn-blue" type="button">Confirm Account</button>
+      <button id="confirmAccBtn" class="btn btn-blue" type="button" onclick="confirmAcc()">Confirm Account</button>
       <div id="accMsg" class="msg"></div>
     </div>
 
     <div class="tabs">
-      <button id="tabTasks" class="tab active" type="button">Tasks</button>
-      <button id="tabRewards" class="tab" type="button">Rewards</button>
-      <button id="tabCreator" class="tab" type="button">Creator</button>
+      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">Tasks</button>
+      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">Rewards</button>
+      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">Creator</button>
     </div>
 
     <div id="secTasks" class="box">
@@ -82,7 +82,7 @@
           <div id="t1Name" style="font-weight:bold;">Quick Task (3s)</div>
           <div id="t1Val" class="hint" style="color:#4ade80; margin:0;">+25 PTS</div>
         </div>
-        <button id="t1Btn" class="btn btn-green" type="button">Start</button>
+        <button id="t1Btn" class="btn btn-green" type="button" onclick="runTask()">Start</button>
       </div>
       <div id="taskMsg" class="msg"></div>
     </div>
@@ -94,28 +94,28 @@
           <div style="font-weight:bold;">10 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
         </div>
-        <button id="r10Btn" class="btn btn-green" type="button">R$ Claim 10</button>
+        <button id="r10Btn" class="btn btn-green" type="button" onclick="doRedeem('10 R$', 1000)">R$ Claim 10</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">25 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">2400 PTS</div>
         </div>
-        <button id="r25Btn" class="btn btn-green" type="button">R$ Claim 25</button>
+        <button id="r25Btn" class="btn btn-green" type="button" onclick="doRedeem('25 R$', 2400)">R$ Claim 25</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">50 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">4600 PTS</div>
         </div>
-        <button id="r50Btn" class="btn btn-green" type="button">R$ Claim 50</button>
+        <button id="r50Btn" class="btn btn-green" type="button" onclick="doRedeem('50 R$', 4600)">R$ Claim 50</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">App Bonus</div>
           <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
         </div>
-        <button id="rAppBtn" class="btn btn-green" type="button">R$ Claim</button>
+        <button id="rAppBtn" class="btn btn-green" type="button" onclick="doRedeem('App Bonus', 500)">R$ Claim</button>
       </div>
       <div id="rewardMsg" class="msg"></div>
     </div>
@@ -126,7 +126,7 @@
       <input id="vidUrl" type="text" placeholder="Video URL">
       <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
       <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
-      <button id="vidBtn" class="btn btn-blue" type="button">Verify Video</button>
+      <button id="vidBtn" class="btn btn-blue" type="button" onclick="verifyVid()">Verify Video</button>
       <div id="creatorMsg" class="msg"></div>
     </div>
 
@@ -168,6 +168,7 @@
     var points = 0;
     var savedUser = "";
     var lang = "en";
+    var taskBusy = false;
 
     function updatePts() {
       document.getElementById("ptsBadge").textContent = points + (lang === "ar" ? " نقطة" : " PTS");
@@ -191,6 +192,44 @@
       document.getElementById("tabCreator").className = "tab" + (which === "creator" ? " active" : "");
     }
 
+    function confirmAcc() {
+      var u = document.getElementById("userInp").value.trim();
+      var idv = document.getElementById("idInp").value.trim();
+      var msg = document.getElementById("accMsg");
+      if (!u && !idv) {
+        msg.textContent = lang === "ar" ? "اكتب اسم الحساب أو ID أولا." : "Enter username or ID first.";
+        return;
+      }
+      savedUser = u || ("User_" + idv);
+      document.getElementById("accStatus").textContent = "@" + savedUser;
+      var txt = lang === "ar" ? "تم حفظ الحساب @" + savedUser : "Saved account @" + savedUser;
+      msg.textContent = txt;
+      addLog(txt);
+    }
+
+    function runTask() {
+      if (taskBusy) return;
+      taskBusy = true;
+      var btn = document.getElementById("t1Btn");
+      var n = 3;
+      btn.textContent = n + "s";
+      var iv = setInterval(function () {
+        n = n - 1;
+        if (n > 0) {
+          btn.textContent = n + "s";
+        } else {
+          clearInterval(iv);
+          taskBusy = false;
+          btn.textContent = lang === "ar" ? "ابدأ" : "Start";
+          points = points + 25;
+          updatePts();
+          var txt = lang === "ar" ? "+25 نقطة من المهمة السريعة" : "+25 PTS from Quick Task";
+          document.getElementById("taskMsg").textContent = txt;
+          addLog(txt);
+        }
+      }, 1000);
+    }
+
     function doRedeem(item, cost) {
       var msg = document.getElementById("rewardMsg");
       if (!savedUser) {
@@ -208,159 +247,114 @@
       addLog(txt);
     }
 
-    function bindEvents() {
-      document.getElementById("wCloseBtn").onclick = function () {
-        document.getElementById("welcomeModal").style.display = "none";
-      };
+    function verifyVid() {
+      var url = document.getElementById("vidUrl").value.trim();
+      var desc = document.getElementById("vidDesc").value.trim().toLowerCase();
+      var views = parseInt(document.getElementById("vidViews").value || "0", 10);
+      var msg = document.getElementById("creatorMsg");
 
-      document.getElementById("guideBtn").onclick = function () {
-        document.getElementById("welcomeModal").style.display = "flex";
-      };
+      if (!url) {
+        msg.textContent = lang === "ar" ? "ضع رابط الفيديو أولا." : "Enter video URL first.";
+        return;
+      }
+      if (desc.indexOf("#rbxrush") === -1 || desc.indexOf("rbxrush") === -1) {
+        msg.textContent = lang === "ar" ? "يجب ذكر #RbxRush و RbxRush في الوصف." : "Include #RbxRush and mention RbxRush in caption.";
+        return;
+      }
+      if (isNaN(views) || views < 100) {
+        msg.textContent = lang === "ar" ? "المشاهدات أقل من 100." : "Views must be at least 100.";
+        return;
+      }
+      var pts = Math.floor(views / 100) * 100;
+      points = points + pts;
+      updatePts();
+      var txt = lang === "ar" ? "+" + pts + " نقطة للفيديو" : "+" + pts + " PTS for video";
+      msg.textContent = txt;
+      addLog(txt);
+    }
 
-      document.getElementById("tabTasks").onclick = function () { openTab("tasks"); };
-      document.getElementById("tabRewards").onclick = function () { openTab("rewards"); };
-      document.getElementById("tabCreator").onclick = function () { openTab("creator"); };
-
-      document.getElementById("confirmAccBtn").onclick = function () {
-        var u = document.getElementById("userInp").value.trim();
-        var idv = document.getElementById("idInp").value.trim();
-        var msg = document.getElementById("accMsg");
-        if (!u && !idv) {
-          msg.textContent = lang === "ar" ? "اكتب اسم الحساب أو ID أولا." : "Enter username or ID first.";
-          return;
+    function toggleLang() {
+      if (lang === "en") {
+        lang = "ar";
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+        document.getElementById("langBtn").textContent = "EN";
+        document.getElementById("guideBtn").textContent = "شرح";
+        document.getElementById("wTitle").textContent = "مرحبا بك في RbxRush";
+        document.getElementById("wDesc").textContent = "اجمع النقاط من المهام أو صناعة المحتوى واستبدلها بباقات R$ بسلاسة.";
+        document.getElementById("wSteps").innerHTML = "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو صانع المحتوى (100 نقطة لكل 100 مشاهدة مع #RbxRush).<br>3. استبدل المكافآت مثل 1000 نقطة = 10 R$.";
+        document.getElementById("wCloseBtn").textContent = "ابدأ الآن";
+        if (!savedUser) document.getElementById("accStatus").textContent = "حساب ضيف";
+        document.getElementById("accTitle").textContent = "حساب روبلوكس";
+        document.getElementById("accHint").textContent = "اكتب اسم الحساب أو ID وأكده مرة واحدة للاستبدال.";
+        document.getElementById("userInp").placeholder = "اسم حسابك في روبلوكس";
+        document.getElementById("idInp").placeholder = "اختياري: رقم User ID";
+        document.getElementById("confirmAccBtn").textContent = "تأكيد الحساب";
+        document.getElementById("tabTasks").textContent = "المهام";
+        document.getElementById("tabRewards").textContent = "المكافآت";
+        document.getElementById("tabCreator").textContent = "صانع محتوى";
+        document.getElementById("tasksH").textContent = "المهام السريعة";
+        document.getElementById("t1Name").textContent = "مهمة سريعة (3 ثوان)";
+        document.getElementById("t1Val").textContent = "+25 نقطة";
+        document.getElementById("t1Btn").textContent = taskBusy ? "..." : "ابدأ";
+        document.getElementById("rewardsH").textContent = "متجر المكافآت";
+        document.getElementById("r10Btn").textContent = "R$ استرداد 10";
+        document.getElementById("r25Btn").textContent = "R$ استرداد 25";
+        document.getElementById("r50Btn").textContent = "R$ استرداد 50";
+        document.getElementById("rAppBtn").textContent = "R$ استرداد";
+        document.getElementById("creatorH").textContent = "صانع محتوى";
+        document.getElementById("creatorHint").innerHTML = "الهاشتاق: <strong>#RbxRush</strong> - اذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة.";
+        document.getElementById("vidUrl").placeholder = "رابط الفيديو";
+        document.getElementById("vidDesc").placeholder = "وصف الفيديو مع #RbxRush";
+        document.getElementById("vidViews").placeholder = "المشاهدات المؤكدة (مثال: 300)";
+        document.getElementById("vidBtn").textContent = "فحص الفيديو";
+        document.getElementById("adLabel1").textContent = "إعلان تجريبي - بانر";
+        document.getElementById("adLabel2").textContent = "إعلان تجريبي - أسفل الصفحة";
+        document.getElementById("demoTitle1").textContent = "مساحة إعلانية تجريبية";
+        document.getElementById("demoSub1").textContent = "معاينة مكان إعلان غير مزعج على الجوال";
+        document.getElementById("demoTag1").textContent = "تجريبي";
+        document.getElementById("demoTitle2").textContent = "بانر سفلي هادئ";
+        document.getElementById("demoSub2").textContent = "مفصول عن الأزرار ولا يغطي المحتوى";
+        document.getElementById("demoTag2").textContent = "تجريبي";
+        document.getElementById("logH").textContent = "سجل العمليات";
+        if (document.getElementById("logBox").textContent === "No activity yet.") {
+          document.getElementById("logBox").textContent = "لا توجد عمليات بعد.";
         }
-        savedUser = u || ("User_" + idv);
-        document.getElementById("accStatus").textContent = "@" + savedUser + " • JS Ready";
-        var txt = lang === "ar" ? "تم حفظ الحساب @" + savedUser : "Saved account @" + savedUser;
-        msg.textContent = txt;
-        addLog(txt);
-      };
-
-      document.getElementById("t1Btn").onclick = function () {
-        var btn = document.getElementById("t1Btn");
-        if (btn.disabled) return;
-        btn.disabled = true;
-        var n = 3;
-        btn.textContent = n + "s";
-        var iv = setInterval(function () {
-          n = n - 1;
-          if (n > 0) {
-            btn.textContent = n + "s";
-          } else {
-            clearInterval(iv);
-            btn.disabled = false;
-            btn.textContent = lang === "ar" ? "ابدأ" : "Start";
-            points = points + 25;
-            updatePts();
-            var txt = lang === "ar" ? "+25 نقطة من المهمة السريعة" : "+25 PTS from Quick Task";
-            document.getElementById("taskMsg").textContent = txt;
-            addLog(txt);
-          }
-        }, 1000);
-      };
-
-      document.getElementById("r10Btn").onclick = function () { doRedeem("10 R$", 1000); };
-      document.getElementById("r25Btn").onclick = function () { doRedeem("25 R$", 2400); };
-      document.getElementById("r50Btn").onclick = function () { doRedeem("50 R$", 4600); };
-      document.getElementById("rAppBtn").onclick = function () { doRedeem("App Bonus", 500); };
-
-      document.getElementById("vidBtn").onclick = function () {
-        var url = document.getElementById("vidUrl").value.trim();
-        var desc = document.getElementById("vidDesc").value.trim().toLowerCase();
-        var views = parseInt(document.getElementById("vidViews").value || "0", 10);
-        var msg = document.getElementById("creatorMsg");
-
-        if (!url) {
-          msg.textContent = lang === "ar" ? "ضع رابط الفيديو أولا." : "Enter video URL first.";
-          return;
-        }
-        if (desc.indexOf("#rbxrush") === -1 || desc.indexOf("rbxrush") === -1) {
-          msg.textContent = lang === "ar" ? "يجب ذكر #RbxRush و RbxRush في الوصف." : "Include #RbxRush and mention RbxRush in caption.";
-          return;
-        }
-        if (isNaN(views) || views < 100) {
-          msg.textContent = lang === "ar" ? "المشاهدات أقل من 100." : "Views must be at least 100.";
-          return;
-        }
-        var pts = Math.floor(views / 100) * 100;
-        points = points + pts;
-        updatePts();
-        var txt = lang === "ar" ? "+" + pts + " نقطة للفيديو" : "+" + pts + " PTS for video";
-        msg.textContent = txt;
-        addLog(txt);
-      };
-
-      document.getElementById("langBtn").onclick = function () {
-        if (lang === "en") {
-          lang = "ar";
-          document.documentElement.lang = "ar";
-          document.documentElement.dir = "rtl";
-          document.getElementById("langBtn").textContent = "EN";
-          document.getElementById("guideBtn").textContent = "شرح";
-          document.getElementById("wTitle").textContent = "مرحبا بك في RbxRush";
-          document.getElementById("wDesc").textContent = "اجمع النقاط من المهام أو صناعة المحتوى واستبدلها بباقات R$ بسلاسة.";
-          document.getElementById("wSteps").innerHTML = "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو صانع المحتوى (100 نقطة لكل 100 مشاهدة مع #RbxRush).<br>3. استبدل المكافآت مثل 1000 نقطة = 10 R$.";
-          document.getElementById("wCloseBtn").textContent = "ابدأ الآن";
-          document.getElementById("accStatus").textContent = (savedUser ? "@" + savedUser : "حساب ضيف") + " • JS Ready";
-          document.getElementById("accTitle").textContent = "حساب روبلوكس";
-          document.getElementById("accHint").textContent = "اكتب اسم الحساب أو ID وأكده مرة واحدة للاستبدال.";
-          document.getElementById("userInp").placeholder = "اسم حسابك في روبلوكس";
-          document.getElementById("idInp").placeholder = "اختياري: رقم User ID";
-          document.getElementById("confirmAccBtn").textContent = "تأكيد الحساب";
-          document.getElementById("tabTasks").textContent = "المهام";
-          document.getElementById("tabRewards").textContent = "المكافآت";
-          document.getElementById("tabCreator").textContent = "صانع محتوى";
-          document.getElementById("tasksH").textContent = "المهام السريعة";
-          document.getElementById("t1Name").textContent = "مهمة سريعة (3 ثوان)";
-          document.getElementById("t1Val").textContent = "+25 نقطة";
-          document.getElementById("t1Btn").textContent = "ابدأ";
-          document.getElementById("rewardsH").textContent = "متجر المكافآت";
-          document.getElementById("r10Btn").textContent = "R$ استرداد 10";
-          document.getElementById("r25Btn").textContent = "R$ استرداد 25";
-          document.getElementById("r50Btn").textContent = "R$ استرداد 50";
-          document.getElementById("rAppBtn").textContent = "R$ استرداد";
-          document.getElementById("creatorH").textContent = "صانع محتوى";
-          document.getElementById("creatorHint").innerHTML = "الهاشتاق: <strong>#RbxRush</strong> - اذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة.";
-          document.getElementById("vidUrl").placeholder = "رابط الفيديو";
-          document.getElementById("vidDesc").placeholder = "وصف الفيديو مع #RbxRush";
-          document.getElementById("vidViews").placeholder = "المشاهدات المؤكدة (مثال: 300)";
-          document.getElementById("vidBtn").textContent = "فحص الفيديو";
-          document.getElementById("adLabel1").textContent = "إعلان تجريبي - بانر";
-          document.getElementById("adLabel2").textContent = "إعلان تجريبي - أسفل الصفحة";
-          document.getElementById("demoTitle1").textContent = "مساحة إعلانية تجريبية";
-          document.getElementById("demoSub1").textContent = "معاينة مكان إعلان غير مزعج على الجوال";
-          document.getElementById("demoTag1").textContent = "تجريبي";
-          document.getElementById("demoTitle2").textContent = "بانر سفلي هادئ";
-          document.getElementById("demoSub2").textContent = "مفصول عن الأزرار ولا يغطي المحتوى";
-          document.getElementById("demoTag2").textContent = "تجريبي";
-          document.getElementById("logH").textContent = "سجل العمليات";
-          if (document.getElementById("logBox").textContent === "No activity yet.") {
-            document.getElementById("logBox").textContent = "لا توجد عمليات بعد.";
-          }
-        } else {
-          lang = "en";
-          document.documentElement.lang = "en";
-          document.documentElement.dir = "ltr";
-          document.getElementById("langBtn").textContent = "AR";
-          document.getElementById("guideBtn").textContent = "Guide";
-          document.getElementById("wTitle").textContent = "Welcome to RbxRush";
-          document.getElementById("wDesc").textContent = "Earn points from tasks or content creation and redeem R$ packs smoothly.";
-          document.getElementById("wSteps").innerHTML = "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>3. Claim rewards like 1000 PTS = 10 R$.";
-          document.getElementById("wCloseBtn").textContent = "Get Started";
-          document.getElementById("accStatus").textContent = (savedUser ? "@" + savedUser : "Guest Account") + " • JS Ready";
-          document.getElementById("accTitle").textContent = "Roblox Account & Avatar";
-          document.getElementById("accHint").textContent = "Enter your username or User ID and confirm once for redemption.";
-          document.getElementById("userInp").placeholder = "Roblox Username";
-          document.getElementById("idInp").placeholder = "Optional: Roblox User ID";
-          document.getElementById("confirmAccBtn").textContent = "Confirm Account";
-          document.getElementById("tabTasks").textContent = "Tasks";
-          document.getElementById("tabRewards").textContent = "Rewards";
-          document.getElementById("tabCreator").textContent = "Creator";
-          document.getElementById("tasksH").textContent = "Quick Tasks";
-          document.getElementById("t1Name").textContent = "Quick Task (3s)";
-          document.getElementById("t1Val").textContent = "+25 PTS";
-          document.getElementById("t1Btn").textContent = "Start";
-          document.getElementById("rewardsH").textContent = "Rewards Store";
-          document.getElementById("r10Btn").textContent = "R$ Claim 10";
-          document.getElementById("r25Btn").textContent = "R$ Claim 25";
-          document.getElement
+      } else {
+        lang = "en";
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+        document.getElementById("langBtn").textContent = "AR";
+        document.getElementById("guideBtn").textContent = "Guide";
+        document.getElementById("wTitle").textContent = "Welcome to RbxRush";
+        document.getElementById("wDesc").textContent = "Earn points from tasks or content creation and redeem R$ packs smoothly.";
+        document.getElementById("wSteps").innerHTML = "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>3. Claim rewards like 1000 PTS = 10 R$.";
+        document.getElementById("wCloseBtn").textContent = "Get Started";
+        if (!savedUser) document.getElementById("accStatus").textContent = "Guest Account";
+        document.getElementById("accTitle").textContent = "Roblox Account & Avatar";
+        document.getElementById("accHint").textContent = "Enter your username or User ID and confirm once for redemption.";
+        document.getElementById("userInp").placeholder = "Roblox Username";
+        document.getElementById("idInp").placeholder = "Optional: Roblox User ID";
+        document.getElementById("confirmAccBtn").textContent = "Confirm Account";
+        document.getElementById("tabTasks").textContent = "Tasks";
+        document.getElementById("tabRewards").textContent = "Rewards";
+        document.getElementById("tabCreator").textContent = "Creator";
+        document.getElementById("tasksH").textContent = "Quick Tasks";
+        document.getElementById("t1Name").textContent = "Quick Task (3s)";
+        document.getElementById("t1Val").textContent = "+25 PTS";
+        document.getElementById("t1Btn").textContent = taskBusy ? "..." : "Start";
+        document.getElementById("rewardsH").textContent = "Rewards Store";
+        document.getElementById("r10Btn").textContent = "R$ Claim 10";
+        document.getElementById("r25Btn").textContent = "R$ Claim 25";
+        document.getElementById("r50Btn").textContent = "R$ Claim 50";
+        document.getElementById("rAppBtn").textContent = "R$ Claim";
+        document.getElementById("creatorH").textContent = "Content Creator";
+        document.getElementById("creatorHint").innerHTML = "Hashtag: <strong>#RbxRush</strong> - Mention RbxRush in caption. 100 views = 100 PTS.";
+        document.getElementById("vidUrl").placeholder = "Video URL";
+        document.getElementById("vidDesc").placeholder = "Video caption with #RbxRush";
+        document.getElementById("vidViews").placeholder = "Verified views (e.g. 300)";
+        document.getElementById("vidBtn").textContent = "Verify Video";
+        document.getElementById("adLabel1").textContent = "Test Ad - Banner";
+        document.getElementById("adLabel2").textContent = "Test Ad - Footer";
+        document.getElementById("demoTitle1").textContent = "RbxRush Creator Spotlight";
+        document.getElementById("demoSub1").textContent = "Non-intrusive bann
