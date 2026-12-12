@@ -6,37 +6,43 @@
   <title>RbxRush Hub</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 14px; background: #070c18; color: #f8fafc; }
+    body { margin: 0; padding: 14px; background: #090714; color: #f5f3ff; }
     .container { max-width: 540px; margin: 0 auto; }
-    .box { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .box { background: #141026; border: 1px solid #2b2250; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand { font-weight: bold; font-size: 19px; letter-spacing: 0.3px; }
-    .badge { background: #14532d; color: #86efac; border: 1px solid #22c55e; padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px; }
+    .badge { background: #062e2b; color: #5eead4; border: 1px solid #14b8a6; padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px; }
     .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .btn-blue { background: #2563eb; color: #fff; width: 100%; margin-top: 8px; }
-    .btn-green { background: #22c55e; color: #052e16; }
-    .btn-gray { background: #1f2937; color: #e5e7eb; border: 1px solid #374151; }
+    .btn-accent { background: linear-gradient(90deg, #7c3aed, #06b6d4); color: #fff; width: 100%; margin-top: 8px; }
+    .btn-teal { background: #14b8a6; color: #042f2e; }
+    .btn-gray { background: #1e1838; color: #ede9fe; border: 1px solid #382c68; }
     .btn-sm { padding: 7px 10px; font-size: 12px; }
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .tab { background: #111827; color: #9ca3af; border: 1px solid #1f2937; padding: 10px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 12px; }
-    .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    input, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #374151; background: #090d16; color: #fff; font-size: 14px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #090d16; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    .hint { font-size: 12px; color: #9ca3af; line-height: 1.6; margin-top: 6px; }
-    .msg { font-size: 13px; color: #60a5fa; margin-top: 8px; }
-    .prog-wrap { width: 100%; height: 8px; background: #1f2937; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #22c55e); transition: width 0.25s ease; }
-    .arena { position: relative; height: 170px; background: #080d19; border: 1px solid #263248; border-radius: 12px; margin-top: 10px; overflow: hidden; }
-    .target { position: absolute; width: 44px; height: 44px; border-radius: 999px; border: 2px solid #93c5fd; background: #2563eb; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; display: none; }
-    .ad-wrap { background: #0d1526; border: 1px solid #1e293b; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+    .tab { background: #141026; color: #a78bfa; border: 1px solid #2b2250; padding: 10px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 12px; }
+    .tab.active { background: linear-gradient(90deg, #7c3aed, #0891b2); color: #fff; border-color: #a78bfa; }
+    .game-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .g-pick { background: #0c0918; color: #c4b5fd; border: 1px solid #2b2250; padding: 8px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 11px; }
+    .g-pick.active { background: #2e1065; color: #fff; border-color: #8b5cf6; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #382c68; background: #0c0918; color: #fff; font-size: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0c0918; border: 1px solid #261e47; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .hint { font-size: 12px; color: #b7aed6; line-height: 1.6; margin-top: 6px; }
+    .msg { font-size: 13px; color: #22d3ee; margin-top: 8px; }
+    .prog-wrap { width: 100%; height: 8px; background: #241b44; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #14b8a6); transition: width 0.25s ease; }
+    .arena { position: relative; min-height: 170px; background: #0c0918; border: 1px solid #332761; border-radius: 12px; margin-top: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; }
+    .target { position: absolute; width: 44px; height: 44px; border-radius: 999px; border: 2px solid #67e8f9; background: #7c3aed; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; display: none; }
+    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 300px; margin-top: 10px; }
+    .mini-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid #4c1d95; background: #1e163b; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
+    .prompt-box { font-size: 15px; font-weight: bold; color: #f5f3ff; text-align: center; }
+    .ad-wrap { background: #110d22; border: 1px solid #2b2250; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
     .ad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .ad-label { font-size: 10px; letter-spacing: 0.6px; color: #64748b; text-transform: uppercase; }
-    .demo-ad-card { min-height: 54px; background: linear-gradient(90deg, #172554 0%, #0f172a 100%); border: 1px solid #2563eb; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .demo-ad-title { font-size: 13px; font-weight: bold; color: #eff6ff; }
-    .demo-ad-sub { font-size: 11px; color: #93c5fd; margin-top: 2px; }
-    .demo-ad-tag { font-size: 11px; font-weight: bold; color: #bfdbfe; background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(147, 197, 253, 0.35); padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
-    #welcomeModal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .modal-card { background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 18px; max-width: 430px; width: 100%; }
+    .ad-label { font-size: 10px; letter-spacing: 0.6px; color: #8b7fb8; text-transform: uppercase; }
+    .demo-ad-card { min-height: 54px; background: linear-gradient(90deg, #2e1065 0%, #0f172a 100%); border: 1px solid #7c3aed; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .demo-ad-title { font-size: 13px; font-weight: bold; color: #faf5ff; }
+    .demo-ad-sub { font-size: 11px; color: #c4b5fd; margin-top: 2px; }
+    .demo-ad-tag { font-size: 11px; font-weight: bold; color: #99f6e4; background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(94, 234, 212, 0.4); padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
+    #welcomeModal { position: fixed; inset: 0; background: rgba(5, 3, 12, 0.85); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .modal-card { background: #141026; border: 1px solid #4c1d95; border-radius: 16px; padding: 18px; max-width: 430px; width: 100%; }
   </style>
 </head>
 <body>
@@ -46,17 +52,17 @@
       <p id="wDesc" class="hint">Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.</p>
       <div id="wSteps" class="hint">
         1. Enter your Roblox username or User ID and tap Confirm.<br>
-        2. Earn points from Quick Tasks, Reflex Tap mini-game, or Creator (#RbxRush).<br>
+        2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>
         3. Claim rewards when your balance reaches the required points.
       </div>
-      <button id="wCloseBtn" class="btn btn-blue" type="button" onclick="closeWelcome()">Get Started</button>
+      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">Get Started</button>
     </div>
   </div>
 
   <div class="container">
     <div class="box top">
       <div>
-        <div class="brand">RbxRush <span style="color:#60a5fa;">HUB</span></div>
+        <div class="brand">RbxRush <span style="color:#22d3ee;">HUB</span></div>
         <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -78,7 +84,7 @@
       <div id="accHint" class="hint">Enter your username or User ID (no password required).</div>
       <input id="userInp" type="text" placeholder="Roblox Username">
       <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
-      <button id="confirmAccBtn" class="btn btn-blue" type="button" onclick="confirmAcc()">Confirm Account</button>
+      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">Confirm Account</button>
       <div id="accMsg" class="msg"></div>
     </div>
 
@@ -94,23 +100,34 @@
       <div class="row">
         <div>
           <div id="t1Name" style="font-weight:bold;">Quick Task (3s)</div>
-          <div id="t1Val" class="hint" style="color:#4ade80; margin:0;">+25 PTS</div>
+          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 PTS</div>
         </div>
-        <button id="t1Btn" class="btn btn-green" type="button" onclick="runTask()">Start</button>
+        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">Start</button>
       </div>
       <div id="taskMsg" class="msg"></div>
     </div>
 
     <div id="secGames" class="box" style="display:none;">
       <div class="top">
-        <h3 id="gamesH" style="margin:0;">Reflex Tap (8s)</h3>
-        <span id="gameScoreLbl" class="badge">Hits: 0</span>
+        <h3 id="gamesH" style="margin:0;">Arcade Games</h3>
+        <span id="gameScoreLbl" class="badge">Score: 0</span>
       </div>
+
+      <div class="game-picker">
+        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">Reflex Tap</button>
+        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">Number Rush</button>
+        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">Color Match</button>
+      </div>
+
       <div id="gamesHint" class="hint">Tap moving targets before time runs out. 5+ hits = +15 PTS.</div>
+
       <div class="arena" id="gameArena">
         <button id="targetBtn" class="target" type="button" onclick="hitTarget()">TAP</button>
+        <div id="miniPrompt" class="prompt-box" style="display:none;"></div>
+        <div id="miniGrid" class="mini-grid" style="display:none;"></div>
       </div>
-      <button id="startGameBtn" class="btn btn-blue" type="button" onclick="startGame()">Start Round</button>
+
+      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">Start Round</button>
       <div id="gameMsg" class="msg"></div>
     </div>
 
@@ -121,28 +138,28 @@
           <div style="font-weight:bold;">10 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
         </div>
-        <button id="r10Btn" class="btn btn-green" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
+        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">25 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">2400 PTS</div>
         </div>
-        <button id="r25Btn" class="btn btn-green" type="button" onclick="doRedeem('25 R$', 2400)">Claim 25</button>
+        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2400)">Claim 25</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">50 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">4600 PTS</div>
         </div>
-        <button id="r50Btn" class="btn btn-green" type="button" onclick="doRedeem('50 R$', 4600)">Claim 50</button>
+        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 4600)">Claim 50</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">App Bonus</div>
           <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
         </div>
-        <button id="rAppBtn" class="btn btn-green" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
+        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
       </div>
       <div id="rewardMsg" class="msg"></div>
     </div>
@@ -153,7 +170,7 @@
       <input id="vidUrl" type="text" placeholder="https://...">
       <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
       <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
-      <button id="vidBtn" class="btn btn-blue" type="button" onclick="verifyVid()">Verify Video</button>
+      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">Verify Video</button>
       <div id="creatorMsg" class="msg"></div>
     </div>
 
@@ -192,17 +209,27 @@
   </div>
 
   <script>
-    var STORAGE_KEY = "rbxrush_hub_state_v1";
+    var STORAGE_KEY = "rbxrush_hub_state_v2";
     var points = 0;
     var savedUser = "";
     var savedId = "";
     var lang = "en";
     var logs = [];
     var taskBusy = false;
+
+    var selectedGame = "reflex";
     var gameActive = false;
-    var hits = 0;
+    var gameScore = 0;
+    var expectedAnswer = "";
     var moveIv = null;
     var endTimer = null;
+
+    var COLOR_POOL = [
+      { key: "violet", en: "Violet", ar: "بنفسجي", hex: "#7c3aed" },
+      { key: "cyan", en: "Cyan", ar: "سماوي", hex: "#0891b2" },
+      { key: "emerald", en: "Emerald", ar: "زمردي", hex: "#059669" },
+      { key: "amber", en: "Amber", ar: "ذهبي", hex: "#d97706" }
+    ];
 
     function saveState() {
       try {
@@ -332,6 +359,42 @@
       }, 200);
     }
 
+    function updateGameScoreLabel() {
+      document.getElementById("gameScoreLbl").textContent = (lang === "ar" ? "النقاط: " : "Score: ") + gameScore;
+    }
+
+    function updateGameHint() {
+      var ar = lang === "ar";
+      var hint = document.getElementById("gamesHint");
+      if (selectedGame === "reflex") {
+        hint.textContent = ar
+          ? "اضغط الأهداف المتحركة قبل انتهاء الوقت. 5 إصابات أو أكثر = +15 نقطة."
+          : "Tap moving targets before time runs out. 5+ hits = +15 PTS.";
+      } else if (selectedGame === "number") {
+        hint.textContent = ar
+          ? "اختر الرقم المطلوب بسرعة في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
+          : "Tap the requested number in 8s. 4+ right picks = +20 PTS.";
+      } else {
+        hint.textContent = ar
+          ? "اختر الزر المطابق للون المطلوب في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
+          : "Tap the button matching the target color in 8s. 4+ right picks = +20 PTS.";
+      }
+    }
+
+    function selectGame(g) {
+      if (gameActive) return;
+      selectedGame = g;
+      document.getElementById("pickReflex").className = "g-pick" + (g === "reflex" ? " active" : "");
+      document.getElementById("pickNumber").className = "g-pick" + (g === "number" ? " active" : "");
+      document.getElementById("pickColor").className = "g-pick" + (g === "color" ? " active" : "");
+      document.getElementById("targetBtn").style.display = "none";
+      document.getElementById("miniPrompt").style.display = "none";
+      document.getElementById("miniGrid").style.display = "none";
+      gameScore = 0;
+      updateGameScoreLabel();
+      updateGameHint();
+    }
+
     function placeTarget() {
       var arena = document.getElementById("gameArena");
       var btn = document.getElementById("targetBtn");
@@ -343,38 +406,121 @@
     }
 
     function hitTarget() {
-      if (!gameActive) return;
-      hits = hits + 1;
-      document.getElementById("gameScoreLbl").textContent = (lang === "ar" ? "إصابات: " : "Hits: ") + hits;
+      if (!gameActive || selectedGame !== "reflex") return;
+      gameScore = gameScore + 1;
+      updateGameScoreLabel();
       placeTarget();
+    }
+
+    function setupNumberRound() {
+      var ar = lang === "ar";
+      var nums = [];
+      while (nums.length < 4) {
+        var n = Math.floor(Math.random() * 89) + 10;
+        if (nums.indexOf(n) === -1) nums.push(n);
+      }
+      var targetNum = nums[Math.floor(Math.random() * nums.length)];
+      expectedAnswer = String(targetNum);
+
+      var prompt = document.getElementById("miniPrompt");
+      prompt.style.display = "block";
+      prompt.textContent = ar ? "اضغط الرقم: " + targetNum : "Tap Number: " + targetNum;
+
+      var grid = document.getElementById("miniGrid");
+      grid.style.display = "grid";
+      grid.innerHTML = "";
+      nums.forEach(function (val) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mini-btn";
+        b.textContent = String(val);
+        b.onclick = function () { checkMiniAnswer(String(val), "number"); };
+        grid.appendChild(b);
+      });
+    }
+
+    function setupColorRound() {
+      var ar = lang === "ar";
+      var targetColor = COLOR_POOL[Math.floor(Math.random() * COLOR_POOL.length)];
+      expectedAnswer = targetColor.key;
+
+      var prompt = document.getElementById("miniPrompt");
+      prompt.style.display = "block";
+      prompt.textContent = ar
+        ? "اختر اللون: " + targetColor.ar
+        : "Pick Color: " + targetColor.en;
+
+      var grid = document.getElementById("miniGrid");
+      grid.style.display = "grid";
+      grid.innerHTML = "";
+
+      var shuffled = COLOR_POOL.slice().sort(function () { return Math.random() - 0.5; });
+      shuffled.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mini-btn";
+        b.style.background = c.hex;
+        b.style.borderColor = "#ffffff44";
+        b.textContent = ar ? c.ar : c.en;
+        b.onclick = function () { checkMiniAnswer(c.key, "color"); };
+        grid.appendChild(b);
+      });
+    }
+
+    function checkMiniAnswer(chosen, mode) {
+      if (!gameActive || selectedGame !== mode) return;
+      if (chosen === expectedAnswer) {
+        gameScore = gameScore + 1;
+        updateGameScoreLabel();
+      }
+      if (mode === "number") setupNumberRound();
+      if (mode === "color") setupColorRound();
     }
 
     function startGame() {
       if (gameActive) return;
+      var ar = lang === "ar";
       gameActive = true;
-      hits = 0;
-      document.getElementById("gameScoreLbl").textContent = (lang === "ar" ? "إصابات: " : "Hits: ") + "0";
+      gameScore = 0;
+      updateGameScoreLabel();
       document.getElementById("gameMsg").textContent = "";
       document.getElementById("startGameBtn").disabled = true;
-      placeTarget();
-      moveIv = setInterval(placeTarget, 900);
+      document.getElementById("targetBtn").style.display = "none";
+      document.getElementById("miniPrompt").style.display = "none";
+      document.getElementById("miniGrid").style.display = "none";
+
+      if (selectedGame === "reflex") {
+        placeTarget();
+        moveIv = setInterval(placeTarget, 900);
+      } else if (selectedGame === "number") {
+        setupNumberRound();
+      } else {
+        setupColorRound();
+      }
+
       endTimer = setTimeout(function () {
-        clearInterval(moveIv);
+        if (moveIv) clearInterval(moveIv);
         gameActive = false;
         document.getElementById("targetBtn").style.display = "none";
+        document.getElementById("miniPrompt").style.display = "none";
+        document.getElementById("miniGrid").style.display = "none";
         document.getElementById("startGameBtn").disabled = false;
-        if (hits >= 5) {
-          points = points + 15;
+
+        var needed = selectedGame === "reflex" ? 5 : 4;
+        var rewardPts = selectedGame === "reflex" ? 15 : 20;
+
+        if (gameScore >= needed) {
+          points = points + rewardPts;
           updatePts();
-          var winTxt = lang === "ar"
-            ? "أحسنت! " + hits + " إصابات (+15 نقطة)"
-            : "Nice! " + hits + " hits (+15 PTS)";
+          var winTxt = ar
+            ? "أحسنت! نتيجتك " + gameScore + " (+" + rewardPts + " نقطة)"
+            : "Nice! Score " + gameScore + " (+" + rewardPts + " PTS)";
           document.getElementById("gameMsg").textContent = winTxt;
           addLog(winTxt);
         } else {
-          var loseTxt = lang === "ar"
-            ? "انتهت الجولة (" + hits + " إصابات). تحتاج 5 إصابات أو أكثر."
-            : "Round over (" + hits + " hits). Need 5+ hits for points.";
+          var loseTxt = ar
+            ? "انتهت الجولة (" + gameScore + "). تحتاج " + needed + " أو أكثر للفوز."
+            : "Round over (" + gameScore + "). Need " + needed + "+ to earn points.";
           document.getElementById("gameMsg").textContent = loseTxt;
         }
       }, 8000);
@@ -431,6 +577,7 @@
       savedUser = "";
       savedId = "";
       logs = [];
+      gameScore = 0;
       document.getElementById("userInp").value = "";
       document.getElementById("idInp").value = "";
       document.getElementById("accMsg").textContent = "";
@@ -441,6 +588,7 @@
       renderAccountStatus();
       renderLogs();
       updatePts();
+      updateGameScoreLabel();
     }
 
     function applyLang() {
@@ -455,8 +603,8 @@
         ? "العب ألعابا سريعة وأنجز المهام وتابع نقاطك ومكافآتك بوضوح."
         : "Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.";
       document.getElementById("wSteps").innerHTML = ar
-        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو لعبة Reflex Tap أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت عند الوصول للنقاط المطلوبة."
-        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Reflex Tap mini-game, or Creator (#RbxRush).<br>3. Claim rewards when your balance reaches the required points.";
+        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو الألعاب المصغّرة أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت عند الوصول للنقاط المطلوبة."
+        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>3. Claim rewards when your balance reaches the required points.";
       document.getElementById("wCloseBtn").textContent = ar ? "ابدأ الآن" : "Get Started";
       document.getElementById("accTitle").textContent = ar ? "بطاقة اللاعب" : "Player Card";
       document.getElementById("accHint").textContent = ar
@@ -473,10 +621,10 @@
       document.getElementById("t1Name").textContent = ar ? "مهمة سريعة (3 ثوان)" : "Quick Task (3s)";
       document.getElementById("t1Val").textContent = ar ? "+25 نقطة" : "+25 PTS";
       if (!taskBusy) document.getElementById("t1Btn").textContent = ar ? "ابدأ" : "Start";
-      document.getElementById("gamesH").textContent = ar ? "لعبة سرعة الاستجابة (8 ثوان)" : "Reflex Tap (8s)";
-      document.getElementById("gamesHint").textContent = ar
-        ? "اضغط الأهداف المتحركة قبل انتهاء الوقت. 5 إصابات أو أكثر = +15 نقطة."
-        : "Tap moving targets before time runs out. 5+ hits = +15 PTS.";
+      document.getElementById("gamesH").textContent = ar ? "ألعاب الأركيد" : "Arcade Games";
+      document.getElementById("pickReflex").textContent = ar ? "ضغط سريع" : "Reflex Tap";
+      document.getElementById("pickNumber").textContent = ar ? "سباق الأرقام" : "Number Rush";
+      document.getElementById("pickColor").textContent = ar ? "مطابقة الألوان" : "Color Match";
       document.getElementById("startGameBtn").textContent = ar ? "ابدأ الجولة" : "Start Round";
       document.getElementById("rewardsH").textContent = ar ? "متجر المكافآت" : "Rewards Store";
       document.getElementById("r10Btn").textContent = ar ? "طلب 10" : "Claim 10";
@@ -500,7 +648,8 @@
       document.getElementById("demoSub2").textContent = ar ? "مفصول عن الأزرار ولا يغطي المحتوى" : "Keeps buttons clear and uncluttered";
       document.getElementById("demoTag2").textContent = ar ? "تجريبي" : "TEST AD";
       document.getElementById("logH").textContent = ar ? "سجل العمليات" : "Activity Log";
-      document.getElementById("gameScoreLbl").textContent = (ar ? "إصابات: " : "Hits: ") + hits;
+      updateGameHint();
+      updateGameScoreLabel();
       renderAccountStatus();
       renderLogs();
       updatePts();
