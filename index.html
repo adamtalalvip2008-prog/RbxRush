@@ -3,195 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RbxRush — نظام النقاط والمكافآت</title>
+  <title>RbxRush v2 — المكافآت وصناع المحتوى</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 16px;
-    }
-    .app {
-      max-width: 460px;
-      margin: 0 auto;
-    }
+    body { margin: 0; background: #0b1120; color: #f8fafc; padding: 14px; }
+    .app { max-width: 500px; margin: 0 auto; }
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #111827;
+      border: 1px solid #1f2937;
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .badge {
-      background: #22c55e22;
+      background: #16a34a22;
       color: #4ade80;
-      border: 1px solid #22c55e55;
+      border: 1px solid #16a34a66;
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      background: #111827;
+      color: #cbd5e1;
+      border: 1px solid #1f2937;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #fff;
+      margin-top: 8px;
       font-size: 14px;
     }
-    .task {
+    button.action {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #22c55e; color: #052e16; }
+    .btn-amber { background: #f59e0b; color: #1c1917; }
+    .avatar-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      padding: 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .avatar-box img {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #1e293b;
+    }
+    .reward-item {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 12px;
-      margin-top: 10px;
     }
-    button {
+    .small-btn {
       border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 8px;
+      padding: 8px 12px;
       font-weight: 700;
       cursor: pointer;
-    }
-    .btn-primary {
-      background: #3b82f6;
-      color: white;
-    }
-    .btn-reward {
       background: #22c55e;
       color: #052e16;
-      width: 100%;
-      margin-top: 10px;
     }
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    input {
-      width: 100%;
-      padding: 10px 12px;
+    .msg { margin-top: 10px; font-size: 13px; color: #93c5fd; line-height: 1.5; }
+    .log { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
+    .hashtag-box {
+      background: #172554;
+      border: 1px dashed #60a5fa;
+      padding: 10px;
       border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: white;
       margin-top: 8px;
-    }
-    .msg {
-      margin-top: 10px;
       font-size: 13px;
-      color: #93c5fd;
-    }
-    .log {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 8px;
-      line-height: 1.6;
+      color: #bfdbfe;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="card header">
+    <div class="card row">
       <div>
         <h2 style="margin:0;">RbxRush</h2>
-        <small style="color:#94a3b8;">نموذج تجريبي لنظام النقاط</small>
+        <small style="color:#94a3b8;" id="userLabel">حساب ضيف — احفظ اسم حسابك</small>
       </div>
-      <div class="badge" id="pointsBox">0 نقطة</div>
+      <div class="badge" id="pointsDisplay">0 نقطة</div>
     </div>
 
     <div class="card">
-      <h3 style="margin:0 0 6px 0;">المهام اليومية</h3>
-      <small style="color:#94a3b8;">أكمل المهمة لجمع النقاط (مؤقت اختبار 3 ثوانٍ)</small>
+      <h3 style="margin:0 0 4px 0;">الحساب وتأكيد اسم المستخدم</h3>
+      <small style="color:#94a3b8;">اكتب اسم حسابك مرة واحدة ليظهر تلقائياً عند الاستبدال مع صورته للتأكيد</small>
+      <input type="text" id="accountUsername" placeholder="مثال: اسم حسابك في اللعبة أو التطبيق" />
+      <button class="action btn-blue" onclick="checkAndSaveUser()">فحص الصورة وحفظ الحساب</button>
 
-      <div class="task">
-        <div>
-          <strong>مهمة اختبار سريع</strong><br>
-          <small style="color:#4ade80;">+15 نقطة</small>
+      <div class="avatar-box" id="avatarBox">
+        <img id="avatarImg" src="" alt="صورة الحساب" />
+        <div style="flex:1;">
+          <div id="avatarName" style="font-weight:700;"></div>
+          <small style="color:#94a3b8;" id="avatarHint"></small>
         </div>
-        <button class="btn-primary" id="task1Btn" onclick="startTask('task1Btn', 15, 'مهمة اختبار سريع')">ابدأ</button>
+        <button class="small-btn" onclick="confirmAccount()">تأكيد الحساب</button>
       </div>
-
-      <div class="task">
-        <div>
-          <strong>مراجعة قسم المكافآت</strong><br>
-          <small style="color:#4ade80;">+10 نقاط</small>
-        </div>
-        <button class="btn-primary" id="task2Btn" onclick="startTask('task2Btn', 10, 'مراجعة قسم المكافآت')">ابدأ</button>
-      </div>
-
-      <div class="msg" id="statusMsg"></div>
+      <div class="msg" id="userMsg"></div>
     </div>
 
-    <div class="card">
-      <h3 style="margin:0 0 6px 0;">طلب استبدال النقاط</h3>
-      <small style="color:#94a3b8;">الحد الأدنى للاستبدال: 50 نقطة</small>
-      <input type="text" id="usernameInput" placeholder="اكتب اسم المستخدم أو المعرف" />
-      <button class="btn-reward" onclick="requestReward()">إرسال طلب استبدال (50 نقطة)</button>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabTasksBtn" onclick="switchTab('tasks')">المهام</button>
+      <button class="tab-btn" id="tabRewardsBtn" onclick="switchTab('rewards')">المكافآت</button>
+      <button class="tab-btn" id="tabCreatorBtn" onclick="switchTab('creator')">صانع محتوى</button>
+    </div>
+
+    <div id="tab-tasks" class="card">
+      <h3 style="margin:0 0 6px 0;">المهام السريعة</h3>
+      <div class="reward-item">
+        <div>
+          <strong>مهمة سريعة (اختبار 3 ثوانٍ)</strong><br>
+          <small style="color:#4ade80;">+25 نقطة</small>
+        </div>
+        <button class="small-btn" id="quickBtn" onclick="runQuickTask()">ابدأ</button>
+      </div>
+      <div class="msg" id="taskMsg"></div>
+    </div>
+
+    <div id="tab-rewards" class="card" style="display:none;">
+      <h3 style="margin:0 0 6px 0;">متجر المكافآت والتطبيقات</h3>
+      <small style="color:#94a3b8;">الاسم المحفوظ للاستبدال: <strong id="savedNamePreview">لم يُحدد بعد</strong></small>
+
+      <div class="reward-item">
+        <div>
+          <strong>10 روبوكس — تطبيق الألعاب</strong><br>
+          <small style="color:#fbbf24;">المطلوب: 1000 نقطة</small>
+        </div>
+        <button class="small-btn" onclick="redeemPackage('10 روبوكس (تطبيق الألعاب)', 1000)">استبدال</button>
+      </div>
+
+      <div class="reward-item">
+        <div>
+          <strong>25 روبوكس — تطبيق الألعاب</strong><br>
+          <small style="color:#fbbf24;">المطلوب: 2400 نقطة</small>
+        </div>
+        <button class="small-btn" onclick="redeemPackage('25 روبوكس (تطبيق الألعاب)', 2400)">استبدال</button>
+      </div>
+
+      <div class="reward-item">
+        <div>
+          <strong>مكافأة تطبيق إضافي — باقة برونزية</strong><br>
+          <small style="color:#fbbf24;">المطلوب: 500 نقطة</small>
+        </div>
+        <button class="small-btn" onclick="redeemPackage('باقة برونزية (تطبيق إضافي)', 500)">استبدال</button>
+      </div>
+
       <div class="msg" id="rewardMsg"></div>
     </div>
 
+    <div id="tab-creator" class="card" style="display:none;">
+      <h3 style="margin:0 0 6px 0;">برنامج صناع المحتوى (Content Creator)</h3>
+      <small style="color:#94a3b8;">كل 100 مشاهدة = 100 نقطة، بشرط وجود الهاشتاق وذكر الموقع/التطبيق</small>
+
+      <div class="hashtag-box">
+        الهاشتاق المطلوب: <strong id="requiredHashtag">#RbxRush</strong><br>
+        الكلمات المطلوبة للتحقق: <strong>RbxRush أو اسم موقعك/تطبيقك</strong>
+      </div>
+
+      <input type="url" id="videoUrlInput" placeholder="ضع رابط الفيديو هنا (مثال: تيك توك أو يوتيوب)" />
+      <textarea id="videoCaptionInput" rows="2" placeholder="الصق عنوان أو وصف الفيديو هنا لكي يتحقق البوت من ذكر الموقع والهاشتاق"></textarea>
+      <input type="number" id="videoViewsInput" min="0" step="100" placeholder="عدد المشاهدات المؤكدة (مثال: 300)" />
+
+      <button class="action btn-amber" onclick="verifyCreatorVideo()">تشغيل بوت التحقق وحساب النقاط</button>
+      <div class="msg" id="creatorMsg"></div>
+    </div>
+
     <div class="card">
-      <h3 style="margin:0 0 6px 0;">سجل العمليات</h3>
-      <div class="log" id="historyLog">لا توجد عمليات بعد.</div>
+      <h3 style="margin:0 0 6px 0;">سجل العمليات والطلبات</h3>
+      <div class="log" id="logsBox">لا توجد عمليات بعد.</div>
     </div>
   </div>
 
   <script>
-    let points = Number(localStorage.getItem("rbxrush_points") || 0);
-    let history = JSON.parse(localStorage.getItem("rbxrush_history") || "[]");
+    let state = JSON.parse(localStorage.getItem("rbxrush_v2_state") || "null") || {
+      username: "",
+      verified: false,
+      points: 0,
+      usedVideos: [],
+      logs: []
+    };
+    let pendingUser = "";
 
-    function render() {
-      document.getElementById("pointsBox").textContent = points + " نقطة";
-      const logEl = document.getElementById("historyLog");
-      if (history.length === 0) {
-        logEl.textContent = "لا توجد عمليات بعد.";
-      } else {
-        logEl.innerHTML = history.slice(0, 6).map(item => "• " + item).join("<br>");
-      }
-      localStorage.setItem("rbxrush_points", String(points));
-      localStorage.setItem("rbxrush_history", JSON.stringify(history));
+    function saveState() {
+      localStorage.setItem("rbxrush_v2_state", JSON.stringify(state));
     }
 
-    function startTask(btnId, reward, title) {
-      const btn = document.getElementById(btnId);
-      const status = document.getElementById("statusMsg");
-      btn.disabled = true;
-      let sec = 3;
-      btn.textContent = sec + "ث";
-      status.textContent = "جاري التحقق من إتمام: " + title + "...";
+    function addLog(text) {
+      state.logs.unshift(text);
+      state.logs = state.logs.slice(0, 12);
+      saveState();
+      render();
+    }
 
-      const timer = setInterval(() => {
-        sec--;
-        if (sec > 0) {
-          btn.textContent = sec + "ث";
+    function render() {
+      document.getElementById("pointsDisplay").textContent = state.points + " نقطة";
+      document.getElementById("userLabel").textContent = state.username
+        ? ("الحساب: " + state.username + (state.verified ? " (مؤكد)" : " (غير مؤكد)"))
+        : "حساب ضيف — احفظ اسم حسابك";
+      document.getElementById("savedNamePreview").textContent = state.username || "لم يُحدد بعد";
+      if (state.username && !document.getElementById("accountUsername").value) {
+        document.getElementById("accountUsername").value = state.username;
+      }
+      const logsEl = document.getElementById("logsBox");
+      logsEl.innerHTML = state.logs.length
+        ? state.logs.map(l => "• " + l).join("<br>")
+        : "لا توجد عمليات بعد.";
+    }
+
+    function switchTab(tab) {
+      ["tasks", "rewards", "creator"].forEach(name => {
+        document.getElementById("tab-" + name).style.display = (name === tab) ? "block" : "none";
+        document.getElementById("tab" + name[0].toUpperCase() + name.slice(1) + "Btn")
+          .classList.toggle("active", name === tab);
+      });
+    }
+
+    function checkAndSaveUser() {
+      const name = document.getElementById("accountUsername").value.trim();
+      const msg = document.getElementById("userMsg");
+      if (!name) {
+        msg.textContent = "اكتب اسم المستخدم أولاً.";
+        return;
+      }
+      pendingUser = name;
+      // صورة رمزية تلقائية للمعاينة عند عدم توفر صورة خارجية
+      const fallbackAvatar = "https://api.dicebear.com/7.x/bottts/svg?seed=" + encodeURIComponent(name);
+      document.getElementById("avatarImg").src = fallbackAvatar;
+      document.getElementById("avatarName").textContent = name;
+      document.getElementById("avatarHint").textContent = "تأكد أن هذا هو حسابك ثم اضغط تأكيد الحساب";
+      document.getElementById("avatarBox").style.display = "flex";
+      msg.textContent = "تم تجهيز بطاقة الحساب؛ اضغط «تأكيد الحساب» لاعتماده.";
+    }
+
+    function confirmAccount() {
+      if (!pendingUser) return;
+      state.username = pendingUser;
+      state.verified = true;
+      saveState();
+      document.getElementById("avatarBox").style.display = "none";
+      document.getElementById("userMsg").textContent = "تم تأكيد وحفظ الحساب: " + state.username;
+      addLog("تم تأكيد اسم الحساب: " + state.username);
+    }
+
+    function runQuickTask() {
+      const btn = document.getElementById("quickBtn");
+      const msg = document.getElementById("taskMsg");
+      btn.disabled = true;
+      let s = 3;
+      btn.textContent = s + "ث";
+      const t = setInterval(() => {
+        s--;
+        if (s > 0) {
+          btn.textContent = s + "ث";
         } else {
-          clearInterval(timer);
-          points += reward;
-          history.unshift("ربحت +" + reward + " نقطة من: " + title);
-          btn.textContent = "ابدأ";
+          clearInterval(t);
+          state.points += 25;
           btn.disabled = false;
-          status.textContent = "تمت إضافة +" + reward + " نقطة إلى رصيدك.";
-          render();
+          btn.textContent = "ابدأ";
+          msg.textContent = "تمت إضافة +25 نقطة إلى رصيدك.";
+          addLog("ربحت +25 نقطة من مهمة سريعة");
         }
       }, 1000);
     }
 
-    function requestReward() {
-      const user = document.getElementById("usernameInput").value.trim();
-      const rewardMsg = document.getElementById("rewardMsg");
-      if (!user) {
-        rewardMsg.textContent = "اكتب اسم المستخدم أولاً.";
+    function redeemPackage(pkgName, cost) {
+      const msg = document.getElementById("rewardMsg");
+      if (!state.username || !state.verified) {
+        msg.textContent = "اكتب اسم حسابك وأكّد صورته أولاً قبل الاستبدال.";
         return;
       }
-      if (points < 50) {
-        rewardMsg.textContent = "رصيدك الحالي " + points + " نقطة؛ تحتاج إلى 50 نقطة على الأقل.";
+      if (state.points < cost) {
+        msg.textContent = "رصيدك (" + state.points + ") أقل من المطلوب (" + cost + " نقطة).";
         return;
       }
-      points -= 50;
-      history.unshift("طلب استبدال (50 نقطة) للحساب: " + user + " — قيد المراجعة");
-      rewardMsg.textContent = "تم تسجيل طلب الاستبدال بنجاح وخصم 50 نقطة.";
-      render();
+      state.points -= cost;
+      msg.textContent = "تم إنشاء طلب استبدال («" + pkgName + "») للحساب: " + state.username;
+      addLog("طلب استبدال: " + pkgName + " لحساب " + state.username + " (-" + cost + " نقطة)");
+    }
+
+    function verifyCreatorVideo() {
+      const url = document.getElementById("videoUrlInput").value.trim();
+      const caption = document.getElementById("videoCaptionInput").value.trim().toLowerCase();
+      const views = Number(document.getElementById("videoViewsInput").value || 0);
+      const msg = document.getElementById("creatorMsg");
+
+      if (!url || !url.startsWith("http")) {
+        msg.textContent = "البوت رفض الطلب: ضع رابط فيديو صحيح يبدأ بـ http أو https.";
+        return;
+      }
+      if (state.usedVideos.includes(url)) {
+        msg.textContent = "البوت رفض الطلب: هذا الرابط تم استخدامه مسبقاً.";
+        return;
+      }
+
+      const mentionsSite = caption.includes("rbxrush") || caption.includes("الموقع") || caption.includes("التطبيق");
+      const hasHashtag = caption.includes("#rbxrush");
+
+      if (!mentionsSite || !hasHashtag) {
+        msg.textContent = "البوت رفض الطلب: يجب أن يتضمن وصف الفيديو الهاشتاق #RbxRush وذكر الموقع/التطبيق بوضوح.";
+        return;
+      }
+
+      const eligibleViews = Math.floor(views / 100) * 100;
+      const earnedPoints = eligibleViews; // كل 100 مشاهدة = 100 نقطة
+
+      if (earnedPoints <= 0) {
+        msg.textContent = "البوت تحقق من ذكر الموقع والهاشتاق، لكن المشاهدات المؤهلة أقل من 100 مشاهدة.";
+        return;
+      }
+
+      state.usedVideos.push(url);
+      state.points += earnedPoints;
+      msg.textContent = "نجح فحص البوت! تم اعتماد " + eligibleViews + " مشاهدة ومنحك +" + earnedPoints + " نقطة.";
+      addLog("صانع محتوى: +" + earnedPoints + " نقطة (" + eligibleViews + " مشاهدة) للفيديو: " + url);
     }
 
     render();
