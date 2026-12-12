@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RbxRush</title>
+  <title>RbxRush Hub</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 14px; background: #0b1120; color: #f8fafc; }
-    .container { max-width: 520px; margin: 0 auto; }
-    .box { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    body { margin: 0; padding: 14px; background: #070c18; color: #f8fafc; }
+    .container { max-width: 540px; margin: 0 auto; }
+    .box { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { font-weight: bold; font-size: 19px; letter-spacing: 0.3px; }
     .badge { background: #14532d; color: #86efac; border: 1px solid #22c55e; padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px; }
     .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
     .btn-blue { background: #2563eb; color: #fff; width: 100%; margin-top: 8px; }
     .btn-green { background: #22c55e; color: #052e16; }
     .btn-gray { background: #1f2937; color: #e5e7eb; border: 1px solid #374151; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .tab { background: #111827; color: #9ca3af; border: 1px solid #1f2937; padding: 10px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-    .tab.active { background: #2563eb; color: #fff; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab { background: #111827; color: #9ca3af; border: 1px solid #1f2937; padding: 10px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 12px; }
+    .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
     input, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #374151; background: #090d16; color: #fff; font-size: 14px; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #090d16; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .hint { font-size: 12px; color: #9ca3af; line-height: 1.6; margin-top: 6px; }
     .msg { font-size: 13px; color: #60a5fa; margin-top: 8px; }
+    .prog-wrap { width: 100%; height: 8px; background: #1f2937; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #22c55e); transition: width 0.25s ease; }
+    .arena { position: relative; height: 170px; background: #080d19; border: 1px solid #263248; border-radius: 12px; margin-top: 10px; overflow: hidden; }
+    .target { position: absolute; width: 44px; height: 44px; border-radius: 999px; border: 2px solid #93c5fd; background: #2563eb; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; display: none; }
     .ad-wrap { background: #0d1526; border: 1px solid #1e293b; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
     .ad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .ad-label { font-size: 10px; letter-spacing: 0.6px; color: #64748b; text-transform: uppercase; }
@@ -30,18 +36,18 @@
     .demo-ad-sub { font-size: 11px; color: #93c5fd; margin-top: 2px; }
     .demo-ad-tag { font-size: 11px; font-weight: bold; color: #bfdbfe; background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(147, 197, 253, 0.35); padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
     #welcomeModal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .modal-card { background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 18px; max-width: 420px; width: 100%; }
+    .modal-card { background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 18px; max-width: 430px; width: 100%; }
   </style>
 </head>
 <body>
   <div id="welcomeModal">
     <div class="modal-card">
       <h2 id="wTitle" style="margin-top:0;">Welcome to RbxRush</h2>
-      <p id="wDesc" class="hint">Earn points from tasks or content creation and redeem R$ packs smoothly.</p>
+      <p id="wDesc" class="hint">Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.</p>
       <div id="wSteps" class="hint">
         1. Enter your Roblox username or User ID and tap Confirm.<br>
-        2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>
-        3. Claim rewards like 1000 PTS = 10 R$.
+        2. Earn points from Quick Tasks, Reflex Tap mini-game, or Creator (#RbxRush).<br>
+        3. Claim rewards when your balance reaches the required points.
       </div>
       <button id="wCloseBtn" class="btn btn-blue" type="button" onclick="closeWelcome()">Get Started</button>
     </div>
@@ -50,19 +56,26 @@
   <div class="container">
     <div class="box top">
       <div>
-        <div style="font-weight:bold; font-size:18px;">RbxRush <span style="color:#60a5fa;">R$</span></div>
+        <div class="brand">RbxRush <span style="color:#60a5fa;">HUB</span></div>
         <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
       </div>
-      <div style="display:flex; gap:6px; align-items:center;">
-        <button id="guideBtn" class="btn btn-gray" type="button" onclick="openWelcome()">Guide</button>
-        <button id="langBtn" class="btn btn-gray" type="button" onclick="toggleLang()">AR</button>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">Guide</button>
+        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">AR</button>
+        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">Reset</button>
         <div id="ptsBadge" class="badge">0 PTS</div>
       </div>
     </div>
 
     <div class="box">
-      <h3 id="accTitle" style="margin:0;">Roblox Account &amp; Avatar</h3>
-      <div id="accHint" class="hint">Enter your username or User ID and confirm once for redemption.</div>
+      <div class="top">
+        <h3 id="accTitle" style="margin:0;">Player Card</h3>
+        <span id="goalText" class="hint" style="margin:0;">Goal: 0 / 1000 PTS</span>
+      </div>
+      <div class="prog-wrap">
+        <div id="goalBar" class="prog-fill"></div>
+      </div>
+      <div id="accHint" class="hint">Enter your username or User ID (no password required).</div>
       <input id="userInp" type="text" placeholder="Roblox Username">
       <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
       <button id="confirmAccBtn" class="btn btn-blue" type="button" onclick="confirmAcc()">Confirm Account</button>
@@ -71,6 +84,7 @@
 
     <div class="tabs">
       <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">Tasks</button>
+      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">Games</button>
       <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">Rewards</button>
       <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">Creator</button>
     </div>
@@ -87,6 +101,19 @@
       <div id="taskMsg" class="msg"></div>
     </div>
 
+    <div id="secGames" class="box" style="display:none;">
+      <div class="top">
+        <h3 id="gamesH" style="margin:0;">Reflex Tap (8s)</h3>
+        <span id="gameScoreLbl" class="badge">Hits: 0</span>
+      </div>
+      <div id="gamesHint" class="hint">Tap moving targets before time runs out. 5+ hits = +15 PTS.</div>
+      <div class="arena" id="gameArena">
+        <button id="targetBtn" class="target" type="button" onclick="hitTarget()">TAP</button>
+      </div>
+      <button id="startGameBtn" class="btn btn-blue" type="button" onclick="startGame()">Start Round</button>
+      <div id="gameMsg" class="msg"></div>
+    </div>
+
     <div id="secRewards" class="box" style="display:none;">
       <h3 id="rewardsH" style="margin:0;">Rewards Store</h3>
       <div class="row">
@@ -94,36 +121,36 @@
           <div style="font-weight:bold;">10 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
         </div>
-        <button id="r10Btn" class="btn btn-green" type="button" onclick="doRedeem('10 R$', 1000)">R$ Claim 10</button>
+        <button id="r10Btn" class="btn btn-green" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">25 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">2400 PTS</div>
         </div>
-        <button id="r25Btn" class="btn btn-green" type="button" onclick="doRedeem('25 R$', 2400)">R$ Claim 25</button>
+        <button id="r25Btn" class="btn btn-green" type="button" onclick="doRedeem('25 R$', 2400)">Claim 25</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">50 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">4600 PTS</div>
         </div>
-        <button id="r50Btn" class="btn btn-green" type="button" onclick="doRedeem('50 R$', 4600)">R$ Claim 50</button>
+        <button id="r50Btn" class="btn btn-green" type="button" onclick="doRedeem('50 R$', 4600)">Claim 50</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:bold;">App Bonus</div>
           <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
         </div>
-        <button id="rAppBtn" class="btn btn-green" type="button" onclick="doRedeem('App Bonus', 500)">R$ Claim</button>
+        <button id="rAppBtn" class="btn btn-green" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
       </div>
       <div id="rewardMsg" class="msg"></div>
     </div>
 
     <div id="secCreator" class="box" style="display:none;">
       <h3 id="creatorH" style="margin:0;">Content Creator</h3>
-      <div id="creatorHint" class="hint">Hashtag: <strong>#RbxRush</strong> - Mention RbxRush in caption. 100 views = 100 PTS.</div>
-      <input id="vidUrl" type="text" placeholder="Video URL">
+      <div id="creatorHint" class="hint">Include <strong>#RbxRush</strong> and mention RbxRush. 100 views = 100 PTS (max 1000 PTS).</div>
+      <input id="vidUrl" type="text" placeholder="https://...">
       <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
       <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
       <button id="vidBtn" class="btn btn-blue" type="button" onclick="verifyVid()">Verify Video</button>
@@ -165,10 +192,42 @@
   </div>
 
   <script>
+    var STORAGE_KEY = "rbxrush_hub_state_v1";
     var points = 0;
     var savedUser = "";
+    var savedId = "";
     var lang = "en";
+    var logs = [];
     var taskBusy = false;
+    var gameActive = false;
+    var hits = 0;
+    var moveIv = null;
+    var endTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          points: points,
+          savedUser: savedUser,
+          savedId: savedId,
+          lang: lang,
+          logs: logs
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (typeof data.points === "number" && data.points >= 0) points = data.points;
+        if (typeof data.savedUser === "string") savedUser = data.savedUser;
+        if (typeof data.savedId === "string") savedId = data.savedId;
+        if (data.lang === "ar" || data.lang === "en") lang = data.lang;
+        if (Array.isArray(data.logs)) logs = data.logs.slice(0, 15);
+      } catch (e) {}
+    }
 
     function closeWelcome() {
       document.getElementById("welcomeModal").style.display = "none";
@@ -178,53 +237,88 @@
       document.getElementById("welcomeModal").style.display = "flex";
     }
 
+    function updateProgress() {
+      var goal = 1000;
+      var pct = Math.min(100, Math.round((points / goal) * 100));
+      document.getElementById("goalBar").style.width = pct + "%";
+      document.getElementById("goalText").textContent = lang === "ar"
+        ? "الهدف: " + points + " / " + goal + " نقطة"
+        : "Goal: " + points + " / " + goal + " PTS";
+    }
+
     function updatePts() {
       document.getElementById("ptsBadge").textContent = points + (lang === "ar" ? " نقطة" : " PTS");
+      updateProgress();
+      saveState();
+    }
+
+    function renderLogs() {
+      var box = document.getElementById("logBox");
+      if (!logs.length) {
+        box.textContent = lang === "ar" ? "لا توجد عمليات بعد." : "No activity yet.";
+        return;
+      }
+      box.innerHTML = logs.map(function (item) { return "- " + item; }).join("<br>");
     }
 
     function addLog(text) {
-      var box = document.getElementById("logBox");
-      if (box.textContent === "No activity yet." || box.textContent === "لا توجد عمليات بعد.") {
-        box.innerHTML = "";
-      }
-      box.innerHTML = "- " + text + "<br>" + box.innerHTML;
+      logs.unshift(text);
+      if (logs.length > 15) logs.pop();
+      renderLogs();
+      saveState();
     }
 
     function openTab(which) {
       document.getElementById("secTasks").style.display = which === "tasks" ? "block" : "none";
+      document.getElementById("secGames").style.display = which === "games" ? "block" : "none";
       document.getElementById("secRewards").style.display = which === "rewards" ? "block" : "none";
       document.getElementById("secCreator").style.display = which === "creator" ? "block" : "none";
 
       document.getElementById("tabTasks").className = "tab" + (which === "tasks" ? " active" : "");
+      document.getElementById("tabGames").className = "tab" + (which === "games" ? " active" : "");
       document.getElementById("tabRewards").className = "tab" + (which === "rewards" ? " active" : "");
       document.getElementById("tabCreator").className = "tab" + (which === "creator" ? " active" : "");
     }
 
-    function confirmAcc() {
-      var u = document.getElementById("userInp").value.trim();
-      var idv = document.getElementById("idInp").value.trim();
-      var msg = document.getElementById("accMsg");
-      if (!u && !idv) {
-        msg.textContent = lang === "ar" ? "اكتب اسم الحساب أو ID أولا." : "Enter username or ID first.";
+    function renderAccountStatus() {
+      var el = document.getElementById("accStatus");
+      if (!savedUser && !savedId) {
+        el.textContent = lang === "ar" ? "حساب ضيف" : "Guest Account";
         return;
       }
-      savedUser = u || ("User_" + idv);
-      document.getElementById("accStatus").textContent = "@" + savedUser;
-      var txt = lang === "ar" ? "تم حفظ الحساب @" + savedUser : "Saved account @" + savedUser;
+      var label = savedUser ? "@" + savedUser : "ID: " + savedId;
+      if (savedUser && savedId) label += " (" + savedId + ")";
+      el.textContent = label;
+    }
+
+    function confirmAcc() {
+      var u = document.getElementById("userInp").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+      var idv = document.getElementById("idInp").value.trim().replace(/[^0-9]/g, "");
+      var msg = document.getElementById("accMsg");
+      if (!u && !idv) {
+        msg.textContent = lang === "ar" ? "اكتب اسم مستخدم أو رقم ID صحيح أولا." : "Enter a valid username or User ID first.";
+        return;
+      }
+      savedUser = u;
+      savedId = idv;
+      renderAccountStatus();
+      var who = savedUser ? "@" + savedUser : "ID " + savedId;
+      var txt = lang === "ar" ? "تم تأكيد الحساب " + who : "Confirmed account " + who;
       msg.textContent = txt;
       addLog(txt);
+      saveState();
     }
 
     function runTask() {
       if (taskBusy) return;
       taskBusy = true;
       var btn = document.getElementById("t1Btn");
-      var n = 3;
-      btn.textContent = n + "s";
+      var targetEnd = Date.now() + 3000;
+      btn.textContent = "3s";
       var iv = setInterval(function () {
-        n = n - 1;
-        if (n > 0) {
-          btn.textContent = n + "s";
+        var rem = Math.ceil((targetEnd - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.textContent = rem + "s";
         } else {
           clearInterval(iv);
           taskBusy = false;
@@ -235,22 +329,73 @@
           document.getElementById("taskMsg").textContent = txt;
           addLog(txt);
         }
-      }, 1000);
+      }, 200);
+    }
+
+    function placeTarget() {
+      var arena = document.getElementById("gameArena");
+      var btn = document.getElementById("targetBtn");
+      var maxX = Math.max(10, arena.clientWidth - 54);
+      var maxY = Math.max(10, arena.clientHeight - 54);
+      btn.style.left = Math.floor(Math.random() * maxX) + "px";
+      btn.style.top = Math.floor(Math.random() * maxY) + "px";
+      btn.style.display = "block";
+    }
+
+    function hitTarget() {
+      if (!gameActive) return;
+      hits = hits + 1;
+      document.getElementById("gameScoreLbl").textContent = (lang === "ar" ? "إصابات: " : "Hits: ") + hits;
+      placeTarget();
+    }
+
+    function startGame() {
+      if (gameActive) return;
+      gameActive = true;
+      hits = 0;
+      document.getElementById("gameScoreLbl").textContent = (lang === "ar" ? "إصابات: " : "Hits: ") + "0";
+      document.getElementById("gameMsg").textContent = "";
+      document.getElementById("startGameBtn").disabled = true;
+      placeTarget();
+      moveIv = setInterval(placeTarget, 900);
+      endTimer = setTimeout(function () {
+        clearInterval(moveIv);
+        gameActive = false;
+        document.getElementById("targetBtn").style.display = "none";
+        document.getElementById("startGameBtn").disabled = false;
+        if (hits >= 5) {
+          points = points + 15;
+          updatePts();
+          var winTxt = lang === "ar"
+            ? "أحسنت! " + hits + " إصابات (+15 نقطة)"
+            : "Nice! " + hits + " hits (+15 PTS)";
+          document.getElementById("gameMsg").textContent = winTxt;
+          addLog(winTxt);
+        } else {
+          var loseTxt = lang === "ar"
+            ? "انتهت الجولة (" + hits + " إصابات). تحتاج 5 إصابات أو أكثر."
+            : "Round over (" + hits + " hits). Need 5+ hits for points.";
+          document.getElementById("gameMsg").textContent = loseTxt;
+        }
+      }, 8000);
     }
 
     function doRedeem(item, cost) {
       var msg = document.getElementById("rewardMsg");
-      if (!savedUser) {
-        msg.textContent = lang === "ar" ? "أكد اسم حسابك أولا." : "Confirm your account first.";
+      if (!savedUser && !savedId) {
+        msg.textContent = lang === "ar" ? "أكد حسابك أولا." : "Confirm your account first.";
         return;
       }
       if (points < cost) {
-        msg.textContent = lang === "ar" ? "نقاطك لا تكفي (" + cost + " نقطة مطلوبة)." : "Not enough points (" + cost + " PTS needed).";
+        msg.textContent = lang === "ar"
+          ? "نقاطك لا تكفي (" + cost + " نقطة مطلوبة)."
+          : "Not enough points (" + cost + " PTS needed).";
         return;
       }
       points = points - cost;
       updatePts();
-      var txt = lang === "ar" ? "تم طلب " + item + " لحساب @" + savedUser : "Redeemed " + item + " for @" + savedUser;
+      var who = savedUser ? "@" + savedUser : "ID " + savedId;
+      var txt = lang === "ar" ? "تم تسجيل طلب " + item + " لحساب " + who : "Logged " + item + " for " + who;
       msg.textContent = txt;
       addLog(txt);
     }
@@ -261,122 +406,116 @@
       var views = parseInt(document.getElementById("vidViews").value || "0", 10);
       var msg = document.getElementById("creatorMsg");
 
-      if (!url) {
-        msg.textContent = lang === "ar" ? "ضع رابط الفيديو أولا." : "Enter video URL first.";
+      if (!/^https:\/\/.+/i.test(url)) {
+        msg.textContent = lang === "ar" ? "أدخل رابطا صحيحا يبدأ بـ https://" : "Enter a valid URL starting with https://";
         return;
       }
       if (desc.indexOf("#rbxrush") === -1 || desc.indexOf("rbxrush") === -1) {
-        msg.textContent = lang === "ar" ? "يجب ذكر #RbxRush و RbxRush في الوصف." : "Include #RbxRush and mention RbxRush in caption.";
+        msg.textContent = lang === "ar" ? "يجب تضمين #RbxRush وذكر RbxRush في الوصف." : "Include #RbxRush and mention RbxRush in caption.";
         return;
       }
       if (isNaN(views) || views < 100) {
-        msg.textContent = lang === "ar" ? "المشاهدات أقل من 100." : "Views must be at least 100.";
+        msg.textContent = lang === "ar" ? "يجب أن تكون المشاهدات 100 أو أكثر." : "Views must be at least 100.";
         return;
       }
-      var pts = Math.floor(views / 100) * 100;
+      var pts = Math.min(1000, Math.floor(views / 100) * 100);
       points = points + pts;
       updatePts();
-      var txt = lang === "ar" ? "+" + pts + " نقطة للفيديو" : "+" + pts + " PTS for video";
+      var txt = lang === "ar" ? "+" + pts + " نقطة لمشاركة الفيديو" : "+" + pts + " PTS for video submission";
       msg.textContent = txt;
       addLog(txt);
     }
 
-    function toggleLang() {
-      if (lang === "en") {
-        lang = "ar";
-        document.documentElement.lang = "ar";
-        document.documentElement.dir = "rtl";
-        document.getElementById("langBtn").textContent = "EN";
-        document.getElementById("guideBtn").textContent = "شرح";
-        document.getElementById("wTitle").textContent = "مرحبا بك في RbxRush";
-        document.getElementById("wDesc").textContent = "اجمع النقاط من المهام أو صناعة المحتوى واستبدلها بباقات R$ بسلاسة.";
-        document.getElementById("wSteps").innerHTML = "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو صانع المحتوى (100 نقطة لكل 100 مشاهدة مع #RbxRush).<br>3. استبدل المكافآت مثل 1000 نقطة = 10 R$.";
-        document.getElementById("wCloseBtn").textContent = "ابدأ الآن";
-        if (!savedUser) document.getElementById("accStatus").textContent = "حساب ضيف";
-        document.getElementById("accTitle").textContent = "حساب روبلوكس";
-        document.getElementById("accHint").textContent = "اكتب اسم الحساب أو ID وأكده مرة واحدة للاستبدال.";
-        document.getElementById("userInp").placeholder = "اسم حسابك في روبلوكس";
-        document.getElementById("idInp").placeholder = "اختياري: رقم User ID";
-        document.getElementById("confirmAccBtn").textContent = "تأكيد الحساب";
-        document.getElementById("tabTasks").textContent = "المهام";
-        document.getElementById("tabRewards").textContent = "المكافآت";
-        document.getElementById("tabCreator").textContent = "صانع محتوى";
-        document.getElementById("tasksH").textContent = "المهام السريعة";
-        document.getElementById("t1Name").textContent = "مهمة سريعة (3 ثوان)";
-        document.getElementById("t1Val").textContent = "+25 نقطة";
-        document.getElementById("t1Btn").textContent = taskBusy ? "..." : "ابدأ";
-        document.getElementById("rewardsH").textContent = "متجر المكافآت";
-        document.getElementById("r10Btn").textContent = "R$ استرداد 10";
-        document.getElementById("r25Btn").textContent = "R$ استرداد 25";
-        document.getElementById("r50Btn").textContent = "R$ استرداد 50";
-        document.getElementById("rAppBtn").textContent = "R$ استرداد";
-        document.getElementById("creatorH").textContent = "صانع محتوى";
-        document.getElementById("creatorHint").innerHTML = "الهاشتاق: <strong>#RbxRush</strong> - اذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة.";
-        document.getElementById("vidUrl").placeholder = "رابط الفيديو";
-        document.getElementById("vidDesc").placeholder = "وصف الفيديو مع #RbxRush";
-        document.getElementById("vidViews").placeholder = "المشاهدات المؤكدة (مثال: 300)";
-        document.getElementById("vidBtn").textContent = "فحص الفيديو";
-        document.getElementById("adLabel1").textContent = "إعلان تجريبي - بانر";
-        document.getElementById("adLabel2").textContent = "إعلان تجريبي - أسفل الصفحة";
-        document.getElementById("demoTitle1").textContent = "مساحة إعلانية تجريبية";
-        document.getElementById("demoSub1").textContent = "معاينة مكان إعلان غير مزعج على الجوال";
-        document.getElementById("demoTag1").textContent = "تجريبي";
-        document.getElementById("demoTitle2").textContent = "بانر سفلي هادئ";
-        document.getElementById("demoSub2").textContent = "مفصول عن الأزرار ولا يغطي المحتوى";
-        document.getElementById("demoTag2").textContent = "تجريبي";
-        document.getElementById("logH").textContent = "سجل العمليات";
-        if (document.getElementById("logBox").textContent === "No activity yet.") {
-          document.getElementById("logBox").textContent = "لا توجد عمليات بعد.";
-        }
-      } else {
-        lang = "en";
-        document.documentElement.lang = "en";
-        document.documentElement.dir = "ltr";
-        document.getElementById("langBtn").textContent = "AR";
-        document.getElementById("guideBtn").textContent = "Guide";
-        document.getElementById("wTitle").textContent = "Welcome to RbxRush";
-        document.getElementById("wDesc").textContent = "Earn points from tasks or content creation and redeem R$ packs smoothly.";
-        document.getElementById("wSteps").innerHTML = "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points via Tasks or Creator (100 PTS per 100 views with #RbxRush).<br>3. Claim rewards like 1000 PTS = 10 R$.";
-        document.getElementById("wCloseBtn").textContent = "Get Started";
-        if (!savedUser) document.getElementById("accStatus").textContent = "Guest Account";
-        document.getElementById("accTitle").textContent = "Roblox Account & Avatar";
-        document.getElementById("accHint").textContent = "Enter your username or User ID and confirm once for redemption.";
-        document.getElementById("userInp").placeholder = "Roblox Username";
-        document.getElementById("idInp").placeholder = "Optional: Roblox User ID";
-        document.getElementById("confirmAccBtn").textContent = "Confirm Account";
-        document.getElementById("tabTasks").textContent = "Tasks";
-        document.getElementById("tabRewards").textContent = "Rewards";
-        document.getElementById("tabCreator").textContent = "Creator";
-        document.getElementById("tasksH").textContent = "Quick Tasks";
-        document.getElementById("t1Name").textContent = "Quick Task (3s)";
-        document.getElementById("t1Val").textContent = "+25 PTS";
-        document.getElementById("t1Btn").textContent = taskBusy ? "..." : "Start";
-        document.getElementById("rewardsH").textContent = "Rewards Store";
-        document.getElementById("r10Btn").textContent = "R$ Claim 10";
-        document.getElementById("r25Btn").textContent = "R$ Claim 25";
-        document.getElementById("r50Btn").textContent = "R$ Claim 50";
-        document.getElementById("rAppBtn").textContent = "R$ Claim";
-        document.getElementById("creatorH").textContent = "Content Creator";
-        document.getElementById("creatorHint").innerHTML = "Hashtag: <strong>#RbxRush</strong> - Mention RbxRush in caption. 100 views = 100 PTS.";
-        document.getElementById("vidUrl").placeholder = "Video URL";
-        document.getElementById("vidDesc").placeholder = "Video caption with #RbxRush";
-        document.getElementById("vidViews").placeholder = "Verified views (e.g. 300)";
-        document.getElementById("vidBtn").textContent = "Verify Video";
-        document.getElementById("adLabel1").textContent = "Test Ad - Banner";
-        document.getElementById("adLabel2").textContent = "Test Ad - Footer";
-        document.getElementById("demoTitle1").textContent = "RbxRush Creator Spotlight";
-        document.getElementById("demoSub1").textContent = "Non-intrusive banner placement preview";
-        document.getElementById("demoTag1").textContent = "TEST AD";
-        document.getElementById("demoTitle2").textContent = "Clean Footer Ad Slot";
-        document.getElementById("demoSub2").textContent = "Keeps buttons clear and uncluttered";
-        document.getElementById("demoTag2").textContent = "TEST AD";
-        document.getElementById("logH").textContent = "Activity Log";
-        if (document.getElementById("logBox").textContent === "لا توجد عمليات بعد.") {
-          document.getElementById("logBox").textContent = "No activity yet.";
-        }
-      }
+    function resetSession() {
+      points = 0;
+      savedUser = "";
+      savedId = "";
+      logs = [];
+      document.getElementById("userInp").value = "";
+      document.getElementById("idInp").value = "";
+      document.getElementById("accMsg").textContent = "";
+      document.getElementById("taskMsg").textContent = "";
+      document.getElementById("rewardMsg").textContent = "";
+      document.getElementById("creatorMsg").textContent = "";
+      document.getElementById("gameMsg").textContent = "";
+      renderAccountStatus();
+      renderLogs();
       updatePts();
     }
+
+    function applyLang() {
+      var ar = lang === "ar";
+      document.documentElement.lang = ar ? "ar" : "en";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = ar ? "EN" : "AR";
+      document.getElementById("guideBtn").textContent = ar ? "شرح" : "Guide";
+      document.getElementById("resetBtn").textContent = ar ? "تصفير" : "Reset";
+      document.getElementById("wTitle").textContent = ar ? "مرحبا بك في RbxRush" : "Welcome to RbxRush";
+      document.getElementById("wDesc").textContent = ar
+        ? "العب ألعابا سريعة وأنجز المهام وتابع نقاطك ومكافآتك بوضوح."
+        : "Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.";
+      document.getElementById("wSteps").innerHTML = ar
+        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو لعبة Reflex Tap أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت عند الوصول للنقاط المطلوبة."
+        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Reflex Tap mini-game, or Creator (#RbxRush).<br>3. Claim rewards when your balance reaches the required points.";
+      document.getElementById("wCloseBtn").textContent = ar ? "ابدأ الآن" : "Get Started";
+      document.getElementById("accTitle").textContent = ar ? "بطاقة اللاعب" : "Player Card";
+      document.getElementById("accHint").textContent = ar
+        ? "أدخل اسم المستخدم أو رقم User ID فقط (لا نطلب كلمات مرور أبدا)."
+        : "Enter your username or User ID (no password required).";
+      document.getElementById("userInp").placeholder = ar ? "اسم حسابك في روبلوكس" : "Roblox Username";
+      document.getElementById("idInp").placeholder = ar ? "اختياري: رقم User ID" : "Optional: Roblox User ID";
+      document.getElementById("confirmAccBtn").textContent = ar ? "تأكيد الحساب" : "Confirm Account";
+      document.getElementById("tabTasks").textContent = ar ? "المهام" : "Tasks";
+      document.getElementById("tabGames").textContent = ar ? "ألعاب" : "Games";
+      document.getElementById("tabRewards").textContent = ar ? "المكافآت" : "Rewards";
+      document.getElementById("tabCreator").textContent = ar ? "محتوى" : "Creator";
+      document.getElementById("tasksH").textContent = ar ? "المهام السريعة" : "Quick Tasks";
+      document.getElementById("t1Name").textContent = ar ? "مهمة سريعة (3 ثوان)" : "Quick Task (3s)";
+      document.getElementById("t1Val").textContent = ar ? "+25 نقطة" : "+25 PTS";
+      if (!taskBusy) document.getElementById("t1Btn").textContent = ar ? "ابدأ" : "Start";
+      document.getElementById("gamesH").textContent = ar ? "لعبة سرعة الاستجابة (8 ثوان)" : "Reflex Tap (8s)";
+      document.getElementById("gamesHint").textContent = ar
+        ? "اضغط الأهداف المتحركة قبل انتهاء الوقت. 5 إصابات أو أكثر = +15 نقطة."
+        : "Tap moving targets before time runs out. 5+ hits = +15 PTS.";
+      document.getElementById("startGameBtn").textContent = ar ? "ابدأ الجولة" : "Start Round";
+      document.getElementById("rewardsH").textContent = ar ? "متجر المكافآت" : "Rewards Store";
+      document.getElementById("r10Btn").textContent = ar ? "طلب 10" : "Claim 10";
+      document.getElementById("r25Btn").textContent = ar ? "طلب 25" : "Claim 25";
+      document.getElementById("r50Btn").textContent = ar ? "طلب 50" : "Claim 50";
+      document.getElementById("rAppBtn").textContent = ar ? "طلب" : "Claim";
+      document.getElementById("creatorH").textContent = ar ? "صانع المحتوى" : "Content Creator";
+      document.getElementById("creatorHint").innerHTML = ar
+        ? "ضع <strong>#RbxRush</strong> واذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة (بحد أقصى 1000 نقطة)."
+        : "Include <strong>#RbxRush</strong> and mention RbxRush. 100 views = 100 PTS (max 1000 PTS).";
+      document.getElementById("vidUrl").placeholder = "https://...";
+      document.getElementById("vidDesc").placeholder = ar ? "وصف الفيديو مع #RbxRush" : "Video caption with #RbxRush";
+      document.getElementById("vidViews").placeholder = ar ? "المشاهدات المؤكدة (مثال: 300)" : "Verified views (e.g. 300)";
+      document.getElementById("vidBtn").textContent = ar ? "فحص الفيديو" : "Verify Video";
+      document.getElementById("adLabel1").textContent = ar ? "إعلان تجريبي - بانر" : "Test Ad - Banner";
+      document.getElementById("adLabel2").textContent = ar ? "إعلان تجريبي - أسفل الصفحة" : "Test Ad - Footer";
+      document.getElementById("demoTitle1").textContent = ar ? "مساحة إعلانية تجريبية" : "RbxRush Creator Spotlight";
+      document.getElementById("demoSub1").textContent = ar ? "معاينة مكان إعلان غير مزعج على الجوال" : "Non-intrusive banner placement preview";
+      document.getElementById("demoTag1").textContent = ar ? "تجريبي" : "TEST AD";
+      document.getElementById("demoTitle2").textContent = ar ? "بانر سفلي هادئ" : "Clean Footer Ad Slot";
+      document.getElementById("demoSub2").textContent = ar ? "مفصول عن الأزرار ولا يغطي المحتوى" : "Keeps buttons clear and uncluttered";
+      document.getElementById("demoTag2").textContent = ar ? "تجريبي" : "TEST AD";
+      document.getElementById("logH").textContent = ar ? "سجل العمليات" : "Activity Log";
+      document.getElementById("gameScoreLbl").textContent = (ar ? "إصابات: " : "Hits: ") + hits;
+      renderAccountStatus();
+      renderLogs();
+      updatePts();
+    }
+
+    function toggleLang() {
+      lang = lang === "en" ? "ar" : "en";
+      applyLang();
+      saveState();
+    }
+
+    loadState();
+    if (savedUser) document.getElementById("userInp").value = savedUser;
+    if (savedId) document.getElementById("idInp").value = savedId;
+    applyLang();
   </script>
 </body>
 </html>
