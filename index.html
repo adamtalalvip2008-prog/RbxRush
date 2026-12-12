@@ -8,7 +8,7 @@
     :root {
       --bg: #070b14;
       --card: #0f172a;
-      --card-2: #131f38;
+      --card-2: #16223d;
       --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -16,10 +16,13 @@
       --blue-2: #2563eb;
       --green: #22c55e;
       --amber: #f59e0b;
-      --glow: rgba(59, 130, 246, 0.25);
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
     body {
       margin: 0;
       background: radial-gradient(circle at top, #101d3b 0%, var(--bg) 55%);
@@ -27,28 +30,57 @@
       padding: 14px;
       min-height: 100vh;
     }
-    .app { max-width: 520px; margin: 0 auto; padding-bottom: 36px; }
 
-    /* Header & Logo */
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(10px);
+      background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 14px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo-svg { width: 42px; height: 42px; flex-shrink: 0; filter: drop-shadow(0 0 10px var(--glow)); }
-    .brand-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .logo-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .lang-btn {
       background: var(--card-2);
       color: var(--text);
@@ -59,10 +91,9 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .lang-btn:hover { border-color: var(--blue); }
 
     .points-pill {
-      background: rgba(34, 197, 94, 0.14);
+      background: rgba(34, 197, 94, 0.15);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.45);
       padding: 7px 12px;
@@ -73,15 +104,36 @@
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
-    .card-title { margin: 0 0 4px 0; font-size: 16px; font-weight: 800; }
-    .card-desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0; }
+
+    .card-title {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .guide-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
 
     input, textarea {
       width: 100%;
@@ -94,7 +146,10 @@
       font-size: 14px;
       outline: none;
     }
-    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--glow); }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+    }
 
     button.action {
       width: 100%;
@@ -106,24 +161,31 @@
       cursor: pointer;
       margin-top: 10px;
     }
-    button.action:active { transform: scale(0.985); }
-    .btn-blue { background: linear-gradient(135deg, var(--blue), var(--blue-2)); color: #fff; }
-    .btn-amber { background: linear-gradient(135deg, #fbbf24, var(--amber)); color: #1c1917; }
-    .btn-ghost { background: var(--card-2); color: var(--muted); border: 1px solid #334155; }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #fbbf24, var(--amber));
+      color: #1c1917;
+    }
 
     .avatar-box {
       display: none;
       align-items: center;
       gap: 12px;
       background: var(--bg);
-      border: 1px solid #3b82f666;
+      border: 1px solid #3b82f688;
       padding: 11px;
       border-radius: 14px;
       margin-top: 11px;
     }
+
     .avatar-box img {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 12px;
       object-fit: cover;
       background: #1e293b;
@@ -135,6 +197,7 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+
     .tab-btn {
       background: var(--card);
       color: var(--muted);
@@ -145,11 +208,11 @@
       font-size: 13px;
       cursor: pointer;
     }
+
     .tab-btn.active {
       background: linear-gradient(135deg, var(--blue), var(--blue-2));
       color: #fff;
       border-color: #60a5fa;
-      box-shadow: 0 6px 16px var(--glow);
     }
 
     .item-row {
@@ -163,7 +226,6 @@
       align-items: center;
       gap: 10px;
     }
-    .item-row:hover { border-color: #334155; }
 
     .redeem-btn {
       border: none;
@@ -179,7 +241,7 @@
       gap: 6px;
       white-space: nowrap;
     }
-    .redeem-btn:active { transform: scale(0.97); }
+
     .rbx-badge {
       display: inline-flex;
       align-items: center;
@@ -187,7 +249,7 @@
       background: rgba(5, 46, 22, 0.16);
       border: 1px solid rgba(5, 46, 22, 0.35);
       border-radius: 6px;
-      padding: 1px 5px;
+      padding: 1px 6px;
       font-size: 11px;
       font-weight: 900;
     }
@@ -212,25 +274,39 @@
       margin-top: 9px;
       font-size: 12.5px;
       color: #bfdbfe;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .status-line { margin-top: 10px; font-size: 12.5px; color: #93c5fd; line-height: 1.5; }
-    .log-box { font-size: 12.5px; color: #cbd5e1; line-height: 1.75; margin-top: 8px; }
+    .status-line {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #93c5fd;
+      line-height: 1.55;
+      min-height: 18px;
+    }
 
-    /* Welcome Modal */
+    .log-box {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.75;
+      margin-top: 8px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 999;
     }
-    .modal-backdrop.show { display: flex; }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
     .modal-card {
       width: 100%;
       max-width: 440px;
@@ -238,29 +314,22 @@
       border: 1px solid #334155;
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.22s ease;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .feature-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-    .chip {
-      background: var(--card-2);
-      border: 1px solid #2b3b55;
-      color: #e2e8f0;
-      font-size: 11.5px;
-      padding: 5px 10px;
-      border-radius: 999px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
     }
 
-    /* Toast */
+    .steps-list {
+      margin: 10px 0;
+      padding-inline-start: 18px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
       left: 50%;
-      transform: translateX(-50%) translateY(24px);
+      transform: translateX(-50%);
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid #475569;
@@ -270,66 +339,61 @@
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
       z-index: 1000;
       max-width: 90%;
       text-align: center;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
   <!-- Welcome Modal -->
   <div class="modal-backdrop" id="welcomeModal">
     <div class="modal-card">
-      <div class="brand" style="margin-bottom:10px;">
+      <div class="brand" style="cursor:default; margin-bottom:10px;">
         <svg class="logo-svg" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="18" fill="#1d4ed8"/>
-          <path d="M18 42L28 20L36 35L46 22" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="47" cy="43" r="10" fill="#22c55e"/>
+          <rect width="64" height="64" rx="18" fill="#2563eb"/>
+          <path d="M17 42L27.5 19L36 35L46.5 21" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="43" r="10.5" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
           <text x="47" y="47" text-anchor="middle" fill="#052e16" font-size="11" font-weight="900">R$</text>
         </svg>
         <div>
           <h3 id="wTitle" style="margin:0; font-size:18px;">أهلاً بك في RbxRush</h3>
-          <span id="wSub" style="font-size:12px; color:#94a3b8;">اجمع النقاط، أكد حسابك، واستبدل مكافآتك بسهولة</span>
+          <span id="wSub" style="font-size:12px; color:#94a3b8;">شرح سريع للبرنامج وكيفية الربح والاسترداد</span>
         </div>
       </div>
 
-      <p id="wBody" style="font-size:13px; color:#cbd5e1; line-height:1.6; margin:8px 0;">
-        احفظ اسم حسابك في روبلوكس مع معاينة صورته، واختر من باقات مكافآت متعددة، أو انضم لبرنامج صناع المحتوى لربح 100 نقطة لكل 100 مشاهدة مؤكدة.
+      <p id="wBody" style="font-size:13px; color:#cbd5e1; line-height:1.6; margin:6px 0;">
+        RbxRush منصة لجمع النقاط من المهام أو صناعة المحتوى واستبدالها بباقات روبلوكس ومكافآت تطبيقات.
       </p>
 
-      <div class="feature-chips">
-        <span class="chip" id="c1">تأكيد صورة الحساب</span>
-        <span class="chip" id="c2">باقات متعددة R$</span>
-        <span class="chip" id="c3">بوت صناع المحتوى</span>
-        <span class="chip" id="c4">عربي / English</span>
-      </div>
+      <ol class="steps-list" id="wSteps">
+        <li>اكتب اسم حسابك في روبلوكس (أو رقم الـ ID) وعاين صورته ثم اضغط «تأكيد».</li>
+        <li>اجمع النقاط عبر المهام أو عبر تبويب «صانع محتوى» (100 نقطة لكل 100 مشاهدة مؤكدة مع #RbxRush).</li>
+        <li>افتح «المكافآت» واختر الباقة التي تناسب رصيدك (مثل 1000 نقطة = 10 R$).</li>
+      </ol>
 
       <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8; margin-top:10px; cursor:pointer;">
         <input type="checkbox" id="dontShowWelcome" style="width:auto; margin:0;" />
-        <span id="wDontShow">عدم إظهار هذه الرسالة الترحيبية مرة أخرى</span>
+        <span id="wDontShow">عدم إظهار هذه القائمة الترحيبية تلقائياً مرة أخرى</span>
       </label>
 
-      <button class="action btn-blue" id="wStartBtn" onclick="closeWelcome()">ابدأ الآن</button>
+      <button class="action btn-blue" id="wStartBtn" type="button" onclick="closeWelcome()">ابدأ استخدام الموقع</button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toastBox"></div>
 
   <div class="app">
-    <!-- Topbar with Custom Logo -->
+    <!-- Topbar -->
     <div class="topbar">
-      <div class="brand" onclick="openWelcome(true)" style="cursor:pointer;" title="Welcome">
+      <div class="brand" onclick="openWelcome(true)">
         <svg class="logo-svg" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="18" fill="url(#logoGrad)"/>
-          <defs>
-            <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#3b82f6"/>
-              <stop offset="1" stop-color="#1d4ed8"/>
-            </linearGradient>
-          </defs>
+          <rect width="64" height="64" rx="18" fill="#2563eb"/>
           <path d="M17 42L27.5 19L36 35L46.5 21" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="47" cy="43" r="10.5" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
           <text x="47" y="47" text-anchor="middle" fill="#052e16" font-size="11" font-weight="900">R$</text>
@@ -341,49 +405,55 @@
       </div>
 
       <div class="header-actions">
-        <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
+        <button class="lang-btn" id="helpBtn" type="button" onclick="openWelcome(true)">؟</button>
+        <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()">EN</button>
         <div class="points-pill" id="pointsDisplay">0 نقطة</div>
       </div>
     </div>
 
-    <!-- Account & Avatar Verification -->
+    <!-- Account Card -->
     <div class="card">
       <h3 class="card-title" id="accTitle">حساب روبلوكس وتأكيد الصورة</h3>
-      <p class="card-desc" id="accDesc">احفظ اسم حسابك مرة واحدة ليظهر تلقائياً عند الاستبدال مع صورة الحساب للتأكيد.</p>
+      <p class="card-desc" id="accDesc">احفظ اسم حسابك مرة واحدة ليُستخدم تلقائياً في طلبات الاستبدال بدون إعادة كتابته.</p>
 
-      <input type="text" id="accountUsername" />
-      <input type="number" id="accountUserId" />
-      <button class="action btn-blue" id="fetchBtn" onclick="checkAndSaveUser()">جلب صورة الحساب</button>
+      <div class="guide-box" id="accGuide">
+        • اكتب اسم المستخدم في Roblox أو رقم <strong>User ID</strong> الخاص بحسابك.<br>
+        • ستظهر معاينة صورة الحساب لتتأكد أنه حسابك قبل الضغط على <strong>تأكيد</strong>.
+      </div>
+
+      <input type="text" id="accountUsername" placeholder="اسم حسابك في Roblox (مثال: aldwdw1)" />
+      <input type="number" id="accountUserId" placeholder="اختياري: رقم User ID في Roblox (مثلاً 123456789)" />
+      <button class="action btn-blue" id="fetchBtn" type="button" onclick="checkAndSaveUser()">عرض صورة الحساب وتأكيده</button>
 
       <div class="avatar-box" id="avatarBox">
-        <img id="avatarImg" src="" alt="Avatar" />
+        <img id="avatarImg" src="" alt="Roblox Avatar" />
         <div style="flex:1;">
           <div id="avatarName" style="font-weight:800; font-size:14px;"></div>
           <small style="color:#94a3b8;" id="avatarHint"></small>
         </div>
-        <button class="small-btn" id="confirmAccBtn" onclick="confirmAccount()">تأكيد</button>
+        <button class="small-btn" id="confirmAccBtn" type="button" onclick="confirmAccount()">تأكيد</button>
       </div>
       <div class="status-line" id="userMsg"></div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" id="tabTasksBtn" onclick="switchTab('tasks')">المهام</button>
-      <button class="tab-btn" id="tabRewardsBtn" onclick="switchTab('rewards')">المكافآت</button>
-      <button class="tab-btn" id="tabCreatorBtn" onclick="switchTab('creator')">صانع محتوى</button>
+      <button class="tab-btn active" id="tabTasksBtn" type="button" onclick="switchTab('tasks')">المهام</button>
+      <button class="tab-btn" id="tabRewardsBtn" type="button" onclick="switchTab('rewards')">المكافآت</button>
+      <button class="tab-btn" id="tabCreatorBtn" type="button" onclick="switchTab('creator')">صانع محتوى</button>
     </div>
 
     <!-- Tasks Tab -->
     <div id="tab-tasks" class="card">
       <h3 class="card-title" id="tasksTitle">المهام السريعة</h3>
-      <p class="card-desc" id="tasksDesc">أكمل المهام لزيادة رصيد نقاطك بسرعة.</p>
+      <p class="card-desc" id="tasksDesc">نفّذ المهام لإضافة النقاط إلى رصيدك بسرعة.</p>
 
       <div class="item-row">
         <div>
           <strong id="t1Title">مهمة سريعة (3 ثوانٍ)</strong><br>
           <small style="color:#4ade80; font-weight:700;" id="t1Reward">+25 نقطة</small>
         </div>
-        <button class="small-btn" id="quickBtn" onclick="runQuickTask()">ابدأ</button>
+        <button class="small-btn" id="quickBtn" type="button" onclick="runQuickTask()">ابدأ</button>
       </div>
 
       <div class="item-row">
@@ -391,7 +461,7 @@
           <strong id="t2Title">استكشاف عروض التطبيقات</strong><br>
           <small style="color:#4ade80; font-weight:700;" id="t2Reward">+40 نقطة</small>
         </div>
-        <button class="small-btn" id="offerBtn" onclick="runOfferTask()">ابدأ</button>
+        <button class="small-btn" id="offerBtn" type="button" onclick="runOfferTask()">ابدأ</button>
       </div>
 
       <div class="status-line" id="taskMsg"></div>
@@ -400,17 +470,19 @@
     <!-- Rewards Tab -->
     <div id="tab-rewards" class="card" style="display:none;">
       <h3 class="card-title" id="rewardsTitle">متجر المكافآت والتطبيقات</h3>
-      <p class="card-desc">
+      <p class="card-desc" id="rewardsDesc">اختر الباقة المناسبة لرصيدك؛ اسم الحساب المحفوظ سيُستخدم تلقائياً.</p>
+
+      <div class="guide-box">
         <span id="savedLabelText">الحساب المحفوظ:</span>
-        <strong style="color:#e2e8f0;" id="savedNamePreview">لم يُحدد بعد</strong>
-      </p>
+        <strong style="color:#fff;" id="savedNamePreview">لم يُحدد بعد</strong>
+      </div>
 
       <div class="item-row">
         <div>
           <strong id="pkg1Name">10 روبوكس — باقة البداية</strong><br>
           <small style="color:#fbbf24; font-weight:700;" id="pkg1Cost">1000 نقطة</small>
         </div>
-        <button class="redeem-btn" onclick="redeemPackage('10 R$ Starter', '10 روبوكس — باقة البداية', 1000)">
+        <button class="redeem-btn" type="button" onclick="redeemPackage('10 R$ Starter', '10 روبوكس — باقة البداية', 1000)">
           <span class="rbx-badge">R$</span>
           <span class="redeem-label">استرداد 10</span>
         </button>
@@ -421,7 +493,7 @@
           <strong id="pkg2Name">25 روبوكس — باقة اللاعب</strong><br>
           <small style="color:#fbbf24; font-weight:700;" id="pkg2Cost">2400 نقطة</small>
         </div>
-        <button class="redeem-btn" onclick="redeemPackage('25 R$ Player', '25 روبوكس — باقة اللاعب', 2400)">
+        <button class="redeem-btn" type="button" onclick="redeemPackage('25 R$ Player', '25 روبوكس — باقة اللاعب', 2400)">
           <span class="rbx-badge">R$</span>
           <span class="redeem-label">استرداد 25</span>
         </button>
@@ -432,7 +504,7 @@
           <strong id="pkg3Name">50 روبوكس — باقة المحترف</strong><br>
           <small style="color:#fbbf24; font-weight:700;" id="pkg3Cost">4600 نقطة</small>
         </div>
-        <button class="redeem-btn" onclick="redeemPackage('50 R$ Pro', '50 روبوكس — باقة المحترف', 4600)">
+        <button class="redeem-btn" type="button" onclick="redeemPackage('50 R$ Pro', '50 روبوكس — باقة المحترف', 4600)">
           <span class="rbx-badge">R$</span>
           <span class="redeem-label">استرداد 50</span>
         </button>
@@ -443,7 +515,7 @@
           <strong id="pkg4Name">100 روبوكس — باقة VIP</strong><br>
           <small style="color:#fbbf24; font-weight:700;" id="pkg4Cost">9000 نقطة</small>
         </div>
-        <button class="redeem-btn" onclick="redeemPackage('100 R$ VIP', '100 روبوكس — باقة VIP', 9000)">
+        <button class="redeem-btn" type="button" onclick="redeemPackage('100 R$ VIP', '100 روبوكس — باقة VIP', 9000)">
           <span class="rbx-badge">R$</span>
           <span class="redeem-label">استرداد 100</span>
         </button>
@@ -454,7 +526,7 @@
           <strong id="pkg5Name">مكافأة تطبيق إضافي — باقة برونزية</strong><br>
           <small style="color:#fbbf24; font-weight:700;" id="pkg5Cost">500 نقطة</small>
         </div>
-        <button class="redeem-btn" onclick="redeemPackage('App Bonus', 'مكافأة تطبيق إضافي', 500)">
+        <button class="redeem-btn" type="button" onclick="redeemPackage('App Bonus', 'مكافأة تطبيق إضافي', 500)">
           <span class="rbx-badge">R$</span>
           <span class="redeem-label">استرداد</span>
         </button>
@@ -463,21 +535,21 @@
       <div class="status-line" id="rewardMsg"></div>
     </div>
 
-    <!-- Content Creator Tab -->
+    <!-- Creator Tab -->
     <div id="tab-creator" class="card" style="display:none;">
       <h3 class="card-title" id="creatorTitle">برنامج صناع المحتوى (Content Creator)</h3>
-      <p class="card-desc" id="creatorDesc">كل 100 مشاهدة مؤكدة = 100 نقطة، بشرط ذكر الموقع/التطبيق والهاشتاق.</p>
+      <p class="card-desc" id="creatorDesc">اصنع فيديو عن الموقع/التطبيق واحصل على 100 نقطة لكل 100 مشاهدة مؤكدة.</p>
 
       <div class="hashtag-box" id="hashtagRuleBox">
         الهاشتاق المطلوب: <strong>#RbxRush</strong><br>
-        شرط التحقق: ذكر اسم الموقع/التطبيق (<strong>RbxRush</strong>) في العنوان أو الوصف.
+        شرط التحقق: أن يحتوي وصف الفيديو على <strong>#RbxRush</strong> ويذكر <strong>RbxRush</strong> أو الموقع/التطبيق بوضوح قبل احتساب النقاط.
       </div>
 
-      <input type="url" id="videoUrlInput" />
-      <textarea id="videoCaptionInput" rows="2"></textarea>
-      <input type="number" id="videoViewsInput" min="0" step="100" />
+      <input type="url" id="videoUrlInput" placeholder="رابط الفيديو (مثال: https://www.tiktok.com/... أو يوتيوب)" />
+      <textarea id="videoCaptionInput" rows="2" placeholder="اكتب أو الصق عنوان ووصف الفيديو هنا ليقوم البوت بالتحقق"></textarea>
+      <input type="number" id="videoViewsInput" min="0" step="100" placeholder="عدد المشاهدات المؤكدة (مثال: 300)" />
 
-      <button class="action btn-amber" id="verifyBotBtn" onclick="verifyCreatorVideo()">فحص الفيديو عبر البوت واحتساب النقاط</button>
+      <button class="action btn-amber" id="verifyBotBtn" type="button" onclick="verifyCreatorVideo()">فحص الفيديو عبر البوت واحتساب النقاط</button>
       <div class="status-line" id="creatorMsg"></div>
     </div>
 
@@ -485,74 +557,61 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h3 class="card-title" id="logsTitle" style="margin:0;">سجل العمليات</h3>
-        <button class="lang-btn" id="clearLogsBtn" onclick="clearLogs()">مسح السجل</button>
+        <button class="lang-btn" id="clearLogsBtn" type="button" onclick="clearLogs()">مسح السجل</button>
       </div>
       <div class="log-box" id="logsBox"></div>
     </div>
   </div>
 
   <script>
-    const I18N = {
-      ar: {
-        dir: "rtl",
-        langToggle: "EN",
-        pointsSuffix: "نقطة",
-        guest: "حساب ضيف",
-        accTitle: "حساب روبلوكس وتأكيد الصورة",
-        accDesc: "احفظ اسم حسابك مرة واحدة ليظهر تلقائياً عند الاستبدال مع صورة الحساب للتأكيد.",
-        userPh: "اسم حسابك في Roblox (Username)",
-        idPh: "اختياري: رقم User ID في Roblox",
-        fetchBtn: "جلب صورة الحساب",
-        fetchingBtn: "جاري الجلب...",
-        confirmAccBtn: "تأكيد",
-        tabTasks: "المهام",
-        tabRewards: "المكافآت",
-        tabCreator: "صانع محتوى",
-        tasksTitle: "المهام السريعة",
-        tasksDesc: "أكمل المهام لزيادة رصيد نقاطك بسرعة.",
-        t1Title: "مهمة سريعة (3 ثوانٍ)",
-        t1Reward: "+25 نقطة",
-        t2Title: "استكشاف عروض التطبيقات",
-        t2Reward: "+40 نقطة",
-        startBtn: "ابدأ",
-        rewardsTitle: "متجر المكافآت والتطبيقات",
-        savedLabelText: "الحساب المحفوظ:",
-        notSet: "لم يُحدد بعد",
-        pkg1Name: "10 روبوكس — باقة البداية",
-        pkg1Cost: "1000 نقطة",
-        pkg2Name: "25 روبوكس — باقة اللاعب",
-        pkg2Cost: "2400 نقطة",
-        pkg3Name: "50 روبوكس — باقة المحترف",
-        pkg3Cost: "4600 نقطة",
-        pkg4Name: "100 روبوكس — باقة VIP",
-        pkg4Cost: "9000 نقطة",
-        pkg5Name: "مكافأة تطبيق إضافي — باقة برونزية",
-        pkg5Cost: "500 نقطة",
-        redeemPrefix: "استرداد",
-        creatorTitle: "برنامج صناع المحتوى (Content Creator)",
-        creatorDesc: "كل 100 مشاهدة مؤكدة = 100 نقطة، بشرط ذكر الموقع/التطبيق والهاشتاق.",
-        hashtagRuleHtml: "الهاشتاق المطلوب: <strong>#RbxRush</strong><br>شرط التحقق: ذكر اسم الموقع/التطبيق (<strong>RbxRush</strong>) في العنوان أو الوصف.",
-        videoUrlPh: "رابط الفيديو (تيك توك / يوتيوب / شورتس)",
-        videoCaptionPh: "الصق عنوان أو وصف الفيديو ليفحص البوت الهاشتاق وذكر الموقع",
-        videoViewsPh: "عدد المشاهدات المؤكدة (مثال: 300)",
-        verifyBotBtn: "فحص الفيديو عبر البوت واحتساب النقاط",
-        logsTitle: "سجل العمليات",
-        clearLogsBtn: "مسح السجل",
-        noLogs: "لا توجد عمليات بعد.",
-        wTitle: "أهلاً بك في RbxRush",
-        wSub: "اجمع النقاط، أكد حسابك، واستبدل مكافآتك بسهولة",
-        wBody: "احفظ اسم حسابك في روبلوكس مع معاينة صورته، واختر من باقات مكافآت متعددة، أو انضم لبرنامج صناع المحتوى لربح 100 نقطة لكل 100 مشاهدة مؤكدة.",
-        c1: "تأكيد صورة الحساب",
-        c2: "باقات متعددة R$",
-        c3: "بوت صناع المحتوى",
-        c4: "عربي / English",
-        wDontShow: "عدم إظهار هذه الرسالة الترحيبية مرة أخرى",
-        wStartBtn: "ابدأ الآن"
-      },
-      en: {
-        dir: "ltr",
-        langToggle: "AR",
-        pointsSuffix: "PTS",
-        guest: "Guest Account",
-        accTitle: "Roblox Account & Avatar Preview",
-        accDesc: "Save your username once so it auto-fills during redemption with avatar
+    (function () {
+      var I18N = {
+        ar: {
+          dir: "rtl",
+          langToggle: "EN",
+          pointsSuffix: "نقطة",
+          guest: "حساب ضيف",
+          accTitle: "حساب روبلوكس وتأكيد الصورة",
+          accDesc: "احفظ اسم حسابك مرة واحدة ليُستخدم تلقائياً في طلبات الاستبدال بدون إعادة كتابته.",
+          accGuide: "• اكتب اسم المستخدم في Roblox أو رقم <strong>User ID</strong> الخاص بحسابك.<br>• ستظهر معاينة صورة الحساب لتتأكد أنه حسابك قبل الضغط على <strong>تأكيد</strong>.",
+          userPh: "اسم حسابك في Roblox (مثال: aldwdw1)",
+          idPh: "اختياري: رقم User ID في Roblox (مثلاً 123456789)",
+          fetchBtn: "عرض صورة الحساب وتأكيده",
+          confirmAccBtn: "تأكيد",
+          tabTasks: "المهام",
+          tabRewards: "المكافآت",
+          tabCreator: "صانع محتوى",
+          tasksTitle: "المهام السريعة",
+          tasksDesc: "نفّذ المهام لإضافة النقاط إلى رصيدك بسرعة.",
+          t1Title: "مهمة سريعة (3 ثوانٍ)",
+          t1Reward: "+25 نقطة",
+          t2Title: "استكشاف عروض التطبيقات",
+          t2Reward: "+40 نقطة",
+          startBtn: "ابدأ",
+          rewardsTitle: "متجر المكافآت والتطبيقات",
+          rewardsDesc: "اختر الباقة المناسبة لرصيدك؛ اسم الحساب المحفوظ سيُستخدم تلقائياً.",
+          savedLabelText: "الحساب المحفوظ:",
+          notSet: "لم يُحدد بعد",
+          pkg1Name: "10 روبوكس — باقة البداية",
+          pkg1Cost: "1000 نقطة",
+          pkg2Name: "25 روبوكس — باقة اللاعب",
+          pkg2Cost: "2400 نقطة",
+          pkg3Name: "50 روبوكس — باقة المحترف",
+          pkg3Cost: "4600 نقطة",
+          pkg4Name: "100 روبوكس — باقة VIP",
+          pkg4Cost: "9000 نقطة",
+          pkg5Name: "مكافأة تطبيق إضافي — باقة برونزية",
+          pkg5Cost: "500 نقطة",
+          redeemPrefix: "استرداد",
+          creatorTitle: "برنامج صناع المحتوى (Content Creator)",
+          creatorDesc: "اصنع فيديو عن الموقع/التطبيق واحصل على 100 نقطة لكل 100 مشاهدة مؤكدة.",
+          hashtagRuleHtml: "الهاشتاق المطلوب: <strong>#RbxRush</strong><br>شرط التحقق: أن يحتوي وصف الفيديو على <strong>#RbxRush</strong> ويذكر <strong>RbxRush</strong> أو الموقع/التطبيق بوضوح قبل احتساب النقاط.",
+          videoUrlPh: "رابط الفيديو (مثال: https://www.tiktok.com/... أو يوتيوب)",
+          videoCaptionPh: "اكتب أو الصق عنوان ووصف الفيديو هنا ليقوم البوت بالتحقق",
+          videoViewsPh: "عدد المشاهدات المؤكدة (مثال: 300)",
+          verifyBotBtn: "فحص الفيديو عبر البوت واحتساب النقاط",
+          logsTitle: "سجل العمليات",
+          clearLogsBtn: "مسح السجل",
+          noLogs: "لا توجد عمليات بعد.",
+          wTitle: "أهلاً بك في RbxRush",
+          wSub: "شرح سريع للبرنامج وكيفية الربح وا
