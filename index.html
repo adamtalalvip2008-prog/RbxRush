@@ -1,130 +1,655 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RbxRush Hub</title>
   <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 14px; background: #090714; color: #f5f3ff; }
-    .container { max-width: 540px; margin: 0 auto; }
-    .box { background: #141026; border: 1px solid #2b2250; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-weight: bold; font-size: 19px; letter-spacing: 0.3px; }
-    .badge { background: #062e2b; color: #5eead4; border: 1px solid #14b8a6; padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px; }
-    .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .btn-accent { background: linear-gradient(90deg, #7c3aed, #06b6d4); color: #fff; width: 100%; margin-top: 8px; }
-    .btn-teal { background: #14b8a6; color: #042f2e; }
-    .btn-gray { background: #1e1838; color: #ede9fe; border: 1px solid #382c68; }
-    .btn-sm { padding: 7px 10px; font-size: 12px; }
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .tab { background: #141026; color: #a78bfa; border: 1px solid #2b2250; padding: 10px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 12px; }
-    .tab.active { background: linear-gradient(90deg, #7c3aed, #0891b2); color: #fff; border-color: #a78bfa; }
-    .game-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
-    .g-pick { background: #0c0918; color: #c4b5fd; border: 1px solid #2b2250; padding: 8px 6px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 11px; }
-    .g-pick.active { background: #2e1065; color: #fff; border-color: #8b5cf6; }
-    input, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #382c68; background: #0c0918; color: #fff; font-size: 14px; }
-    input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: #8b5cf6; cursor: pointer; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0c0918; border: 1px solid #261e47; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    .slider-box { background: #0c0918; border: 1px solid #382c68; border-radius: 12px; padding: 12px; margin-top: 10px; }
-    .hint { font-size: 12px; color: #b7aed6; line-height: 1.6; margin-top: 6px; }
-    .msg { font-size: 13px; color: #22d3ee; margin-top: 8px; }
-    .prog-wrap { width: 100%; height: 8px; background: #241b44; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8b5cf6, #14b8a6); transition: width 0.25s ease; }
-    .arena { position: relative; min-height: 180px; background: #0c0918; border: 1px solid #332761; border-radius: 12px; margin-top: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; }
-    .target { position: absolute; width: 44px; height: 44px; border-radius: 999px; border: 2px solid #67e8f9; background: #7c3aed; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; display: none; }
-    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 300px; margin-top: 10px; }
-    .mini-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid #4c1d95; background: #1e163b; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; max-width: 210px; margin-top: 8px; }
-    .xo-cell { height: 52px; border-radius: 10px; border: 1px solid #4c1d95; background: #1a1336; color: #f5f3ff; font-size: 20px; font-weight: bold; cursor: pointer; }
-    .prompt-box { font-size: 15px; font-weight: bold; color: #f5f3ff; text-align: center; }
-    .ad-wrap { background: #110d22; border: 1px solid #2b2250; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
-    .ad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .ad-label { font-size: 10px; letter-spacing: 0.6px; color: #8b7fb8; text-transform: uppercase; }
-    .demo-ad-card { min-height: 54px; background: linear-gradient(90deg, #2e1065 0%, #0f172a 100%); border: 1px solid #7c3aed; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .demo-ad-title { font-size: 13px; font-weight: bold; color: #faf5ff; }
-    .demo-ad-sub { font-size: 11px; color: #c4b5fd; margin-top: 2px; }
-    .demo-ad-tag { font-size: 11px; font-weight: bold; color: #99f6e4; background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(94, 234, 212, 0.4); padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
-    #welcomeModal { position: fixed; inset: 0; background: rgba(5, 3, 12, 0.85); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .modal-card { background: #141026; border: 1px solid #4c1d95; border-radius: 16px; padding: 18px; max-width: 430px; width: 100%; }
+    :root {
+      --bg-0: #050711;
+      --bg-1: #0b1022;
+      --card: rgba(15, 22, 46, 0.86);
+      --card-border: rgba(56, 189, 248, 0.24);
+      --blue: #2563eb;
+      --cyan: #22d3ee;
+      --violet: #7c3aed;
+      --teal: #14b8a6;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.24), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(124, 58, 237, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(34, 211, 238, 0.14), transparent 45%),
+        var(--bg-0);
+      overflow-x: hidden;
+    }
+
+    /* Splash / Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at 50% 40%, #101d42 0%, #050711 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.32), inset 0 0 24px rgba(34, 211, 238, 0.12);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .loader-track {
+      width: 240px;
+      height: 7px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #22d3ee, #8b5cf6);
+      transition: width 0.25s ease;
+    }
+
+    .loader-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #bae6fd;
+      letter-spacing: 0.3px;
+    }
+
+    /* Animated Brand Logo */
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: logoFloat 3.2s ease-in-out infinite;
+    }
+
+    .brand-logo-img {
+      max-height: 44px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px 8px;
+      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45), 0 0 14px rgba(34, 211, 238, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .loader-logo-img {
+      max-height: 82px;
+      padding: 6px 12px;
+      border-radius: 16px;
+    }
+
+    .brand-logo-wrap:hover .brand-logo-img {
+      transform: scale(1.04) rotate(-1deg);
+      box-shadow: 0 8px 28px rgba(34, 211, 238, 0.55);
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 20px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc);
+      color: #09132c;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 28px rgba(37, 99, 235, 0.28); }
+      50% { box-shadow: 0 0 46px rgba(34, 211, 238, 0.45); }
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .pts-pill {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.35));
+      color: #f8fafc;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: linear-gradient(90deg, #2563eb, #0891b2, #7c3aed);
+      color: #fff;
+      width: 100%;
+      margin-top: 9px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-teal {
+      background: linear-gradient(90deg, #0d9488, #14b8a6);
+      color: #032220;
+    }
+
+    .btn-gray {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      background: rgba(15, 23, 42, 0.85);
+      color: #93c5fd;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .tab.active {
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      color: #ffffff;
+      border-color: #67e8f9;
+      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.28);
+    }
+
+    .game-picker {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .g-pick {
+      background: rgba(9, 13, 28, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 9px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .g-pick.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.4), rgba(124, 58, 237, 0.35));
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(6, 10, 22, 0.88);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    input[type="range"] {
+      padding: 6px 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      accent-color: #22d3ee;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 11, 24, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-top: 8px;
+    }
+
+    .slider-box {
+      background: rgba(7, 11, 24, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 6px;
+    }
+
+    .msg {
+      font-size: 13px;
+      color: #38bdf8;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .prog-wrap {
+      width: 100%;
+      height: 9px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #22d3ee, #14b8a6);
+      transition: width 0.28s ease;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 186px;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.14), rgba(6, 10, 22, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      margin-top: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .target {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 2px solid #67e8f9;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 300px;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      padding: 12px 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .xo-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      width: 100%;
+      max-width: 214px;
+      margin-top: 8px;
+    }
+
+    .xo-cell {
+      height: 54px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .prompt-box {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      text-align: center;
+    }
+
+    .ad-wrap {
+      background: rgba(11, 17, 36, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .ad-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .demo-ad-card {
+      min-height: 54px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-ad-title { font-size: 13px; font-weight: 700; color: #f8fafc; }
+    .demo-ad-sub { font-size: 11px; color: #bae6fd; margin-top: 2px; }
+    .demo-ad-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Advanced Guide Modal */
+    #welcomeModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      background: linear-gradient(160deg, #0f172a, #090e1f);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 470px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .guide-section {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .guide-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 5px;
+    }
   </style>
 </head>
 <body>
+  <!-- Splash Preloader -->
+  <div id="preloader">
+    <div class="loader-ring">
+      <div class="brand-logo-wrap">
+        <img src="1000016280.png" alt="RBXRush Logo" class="brand-logo-img loader-logo-img" onerror="this.style.display='none'; document.getElementById('loaderFallback').style.display='inline-block';">
+        <span id="loaderFallback" class="logo-fallback" style="display:none;">RBXRush</span>
+      </div>
+    </div>
+    <div class="loader-track">
+      <div id="loaderBar" class="loader-fill"></div>
+    </div>
+    <div id="loaderText" class="loader-status">جاري تجهيز RbxRush Hub...</div>
+  </div>
+
+  <!-- Advanced Guide Modal -->
   <div id="welcomeModal">
     <div class="modal-card">
-      <h2 id="wTitle" style="margin-top:0;">Welcome to RbxRush</h2>
-      <p id="wDesc" class="hint">Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.</p>
-      <div id="wSteps" class="hint">
-        1. Enter your Roblox username or User ID and tap Confirm.<br>
-        2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>
-        3. Claim rewards using presets or the 10–10,000 Robux slider.
+      <div class="top">
+        <h2 id="wTitle" style="margin:0; font-size:19px;">دليل RbxRush المتطور</h2>
+        <span class="badge">v4.0</span>
       </div>
-      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">Get Started</button>
+      <p id="wDesc" class="hint">نظام متكامل لجمع النقاط من المهام، ألعاب الأركيد الموزونة، ومشاركة المحتوى مع تحويل سلس للمكافآت.</p>
+
+      <div class="guide-section">
+        <div id="gSec1Title" class="guide-title">1. ربط بطاقة اللاعب</div>
+        <div id="gSec1Body" class="hint" style="margin:0;">أدخل اسم مستخدم Roblox أو رقم User ID لتأكيد جلستك وحفظ تقدمك تلقائياً دون طلب أي كلمة مرور.</div>
+      </div>
+
+      <div class="guide-section">
+        <div id="gSec2Title" class="guide-title">2. نظام ألعاب الأركيد (10 – 15 نقطة)</div>
+        <div id="gSec2Body" class="hint" style="margin:0;">
+          • ضغط سريع (Reflex Tap): 7 إصابات+ = +10 PTS<br>
+          • سباق الأرقام (Number Rush): 5 إجابات+ = +12 PTS<br>
+          • مطابقة الألوان (Color Match): 5 إجابات+ = +12 PTS<br>
+          • إكس أو (X &amp; O): الفوز على النظام = +15 PTS
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <div id="gSec3Title" class="guide-title">3. المهام، المحتوى، والمكافآت</div>
+        <div id="gSec3Body" class="hint" style="margin:0;">
+          • المهام السريعة: +25 PTS لكل مهمة مكتملة.<br>
+          • صانع المحتوى: أضف #RbxRush واذكر RbxRush (كل 100 مشاهدة = 100 PTS بحد أقصى 1000 PTS).<br>
+          • المتجر: اختر من الباقات الجاهزة أو شريط التحديد من 10 إلى 10,000 روبوكس (100 PTS لكل 1 R$).
+        </div>
+      </div>
+
+      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">ابدأ الآن</button>
     </div>
   </div>
 
   <div class="container">
     <div class="box top">
-      <div>
-        <div class="brand">RbxRush <span style="color:#22d3ee;">HUB</span></div>
-        <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
+      <div class="top" style="gap:10px;">
+        <div class="brand-logo-wrap">
+          <img src="1000016280.png" alt="RBXRush Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('headFallback').style.display='inline-block';">
+          <span id="headFallback" class="logo-fallback" style="display:none;">RBXRush</span>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#38bdf8; letter-spacing:0.6px;">ARCADE HUB</div>
+          <div id="accStatus" class="hint" style="margin:0;">حساب ضيف</div>
+        </div>
       </div>
+
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">Guide</button>
-        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">AR</button>
-        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">Reset</button>
-        <div id="ptsBadge" class="badge">0 PTS</div>
+        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">الشرح</button>
+        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">EN</button>
+        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">تصفير</button>
+        <div id="ptsBadge" class="pts-pill">0 نقطة</div>
       </div>
     </div>
 
     <div class="box">
       <div class="top">
-        <h3 id="accTitle" style="margin:0;">Player Card</h3>
-        <span id="goalText" class="hint" style="margin:0;">Goal: 0 / 1000 PTS</span>
+        <h3 id="accTitle" style="margin:0; font-size:16px;">بطاقة اللاعب</h3>
+        <span id="goalText" class="hint" style="margin:0;">الهدف: 0 / 1000 نقطة</span>
       </div>
       <div class="prog-wrap">
         <div id="goalBar" class="prog-fill"></div>
       </div>
-      <div id="accHint" class="hint">Enter your username or User ID (no password required).</div>
-      <input id="userInp" type="text" placeholder="Roblox Username">
-      <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
-      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">Confirm Account</button>
+      <div id="accHint" class="hint">أدخل اسم المستخدم أو رقم User ID فقط (لا نطلب كلمات مرور أبدا).</div>
+      <input id="userInp" type="text" placeholder="اسم حسابك في روبلوكس">
+      <input id="idInp" type="number" placeholder="اختياري: رقم User ID">
+      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">تأكيد الحساب</button>
       <div id="accMsg" class="msg"></div>
     </div>
 
     <div class="tabs">
-      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">Tasks</button>
-      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">Games</button>
-      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">Rewards</button>
-      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">Creator</button>
+      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">المهام</button>
+      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">ألعاب</button>
+      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">المكافآت</button>
+      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">محتوى</button>
     </div>
 
     <div id="secTasks" class="box">
-      <h3 id="tasksH" style="margin:0;">Quick Tasks</h3>
+      <h3 id="tasksH" style="margin:0; font-size:16px;">المهام السريعة</h3>
       <div class="row">
         <div>
-          <div id="t1Name" style="font-weight:bold;">Quick Task (3s)</div>
-          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 PTS</div>
+          <div id="t1Name" style="font-weight:700;">مهمة سريعة (3 ثوان)</div>
+          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 نقطة</div>
         </div>
-        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">Start</button>
+        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">ابدأ</button>
       </div>
       <div id="taskMsg" class="msg"></div>
     </div>
 
     <div id="secGames" class="box" style="display:none;">
       <div class="top">
-        <h3 id="gamesH" style="margin:0;">Arcade Games</h3>
-        <span id="gameScoreLbl" class="badge">Score: 0</span>
+        <h3 id="gamesH" style="margin:0; font-size:16px;">ألعاب الأركيد</h3>
+        <span id="gameScoreLbl" class="badge">النقاط: 0</span>
       </div>
 
       <div class="game-picker">
-        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">Reflex Tap</button>
-        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">Number Rush</button>
-        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">Color Match</button>
-        <button id="pickXo" class="g-pick" type="button" onclick="selectGame('xo')">X &amp; O</button>
+        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">ضغط سريع (+10)</button>
+        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">سباق الأرقام (+12)</button>
+        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">مطابقة الألوان (+12)</button>
+        <button id="pickXo" class="g-pick" type="button" onclick="selectGame('xo')">إكس أو (+15)</button>
       </div>
 
-      <div id="gamesHint" class="hint">Tap moving targets before time runs out. 5+ hits = +15 PTS.</div>
+      <div id="gamesHint" class="hint">أصب 7 أهداف أو أكثر في 8 ثوان لربح +10 نقاط.</div>
 
       <div class="arena" id="gameArena">
         <button id="targetBtn" class="target" type="button" onclick="hitTarget()">TAP</button>
@@ -133,107 +658,108 @@
         <div id="xoBoard" class="xo-board" style="display:none;"></div>
       </div>
 
-      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">Start Round</button>
+      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">ابدأ الجولة</button>
       <div id="gameMsg" class="msg"></div>
     </div>
 
     <div id="secRewards" class="box" style="display:none;">
-      <h3 id="rewardsH" style="margin:0;">Rewards Store</h3>
+      <h3 id="rewardsH" style="margin:0; font-size:16px;">متجر المكافآت</h3>
 
       <div class="slider-box">
         <div class="top">
-          <span id="sliderTitle" style="font-weight:bold;">Custom Robux Slider (10 - 10,000)</span>
+          <span id="sliderTitle" style="font-weight:700;">شريط تحديد روبوكس (10 - 10,000)</span>
           <span id="sliderRobuxLbl" class="badge">10 R$</span>
         </div>
         <input id="rbxSlider" type="range" min="10" max="10000" step="10" value="10" oninput="updateSliderUI()">
         <div class="top" style="margin-top:4px;">
           <span class="hint" style="margin:0;">10 R$</span>
-          <span id="sliderCostLbl" class="hint" style="color:#fbbf24; font-weight:bold; margin:0;">Cost: 1000 PTS</span>
+          <span id="sliderCostLbl" class="hint" style="color:#fbbf24; font-weight:700; margin:0;">التكلفة: 1000 نقطة</span>
           <span class="hint" style="margin:0;">10,000 R$</span>
         </div>
-        <button id="claimSliderBtn" class="btn btn-accent" type="button" onclick="claimSliderRobux()">Claim Custom Robux</button>
+        <button id="claimSliderBtn" class="btn btn-accent" type="button" onclick="claimSliderRobux()">طلب الكمية المحددة</button>
       </div>
 
       <div class="row">
         <div>
-          <div style="font-weight:bold;">10 Robux</div>
+          <div style="font-weight:700;">10 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
         </div>
-        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
+        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">طلب 10</button>
       </div>
       <div class="row">
         <div>
-          <div style="font-weight:bold;">25 Robux</div>
+          <div style="font-weight:700;">25 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">2500 PTS</div>
         </div>
-        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2500)">Claim 25</button>
+        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2500)">طلب 25</button>
       </div>
       <div class="row">
         <div>
-          <div style="font-weight:bold;">50 Robux</div>
+          <div style="font-weight:700;">50 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">5000 PTS</div>
         </div>
-        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 5000)">Claim 50</button>
+        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 5000)">طلب 50</button>
       </div>
       <div class="row">
         <div>
-          <div style="font-weight:bold;">App Bonus</div>
+          <div style="font-weight:700;">App Bonus</div>
           <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
         </div>
-        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
+        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">طلب</button>
       </div>
       <div id="rewardMsg" class="msg"></div>
     </div>
 
     <div id="secCreator" class="box" style="display:none;">
-      <h3 id="creatorH" style="margin:0;">Content Creator</h3>
-      <div id="creatorHint" class="hint">Include <strong>#RbxRush</strong> and mention RbxRush. 100 views = 100 PTS (max 1000 PTS).</div>
+      <h3 id="creatorH" style="margin:0; font-size:16px;">صانع المحتوى</h3>
+      <div id="creatorHint" class="hint">ضع <strong>#RbxRush</strong> واذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة (بحد أقصى 1000 نقطة).</div>
       <input id="vidUrl" type="text" placeholder="https://...">
-      <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
-      <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
-      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">Verify Video</button>
+      <textarea id="vidDesc" rows="2" placeholder="وصف الفيديو مع #RbxRush"></textarea>
+      <input id="vidViews" type="number" placeholder="المشاهدات المؤكدة (مثال: 300)">
+      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">فحص الفيديو</button>
       <div id="creatorMsg" class="msg"></div>
     </div>
 
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel1">Test Ad - Banner</span>
+        <span class="ad-label" id="adLabel1">إعلان تجريبي - بانر</span>
         <span class="ad-label">320x50 Preview</span>
       </div>
       <div class="demo-ad-card">
         <div>
-          <div class="demo-ad-title" id="demoTitle1">RbxRush Creator Spotlight</div>
-          <div class="demo-ad-sub" id="demoSub1">Non-intrusive banner placement preview</div>
+          <div class="demo-ad-title" id="demoTitle1">مساحة إعلانية تجريبية</div>
+          <div class="demo-ad-sub" id="demoSub1">معاينة مكان إعلان غير مزعج على الجوال</div>
         </div>
-        <div class="demo-ad-tag" id="demoTag1">TEST AD</div>
+        <div class="demo-ad-tag" id="demoTag1">تجريبي</div>
       </div>
     </div>
 
     <div class="box">
-      <h3 id="logH" style="margin:0;">Activity Log</h3>
-      <div id="logBox" class="hint">No activity yet.</div>
+      <h3 id="logH" style="margin:0; font-size:16px;">سجل العمليات</h3>
+      <div id="logBox" class="hint">لا توجد عمليات بعد.</div>
     </div>
 
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel2">Test Ad - Footer</span>
+        <span class="ad-label" id="adLabel2">إعلان تجريبي - أسفل الصفحة</span>
         <span class="ad-label">Clean Placement</span>
       </div>
       <div class="demo-ad-card">
         <div>
-          <div class="demo-ad-title" id="demoTitle2">Clean Footer Ad Slot</div>
-          <div class="demo-ad-sub" id="demoSub2">Keeps buttons clear and uncluttered</div>
+          <div class="demo-ad-title" id="demoTitle2">بانر سفلي هادئ</div>
+          <div class="demo-ad-sub" id="demoSub2">مفصول عن الأزرار ولا يغطي المحتوى</div>
         </div>
-        <div class="demo-ad-tag" id="demoTag2">TEST AD</div>
+        <div class="demo-ad-tag" id="demoTag2">تجريبي</div>
       </div>
     </div>
-        </div>
-          <script>
-    var STORAGE_KEY = "rbxrush_hub_state_v3";
+  </div>
+
+  <script>
+    var STORAGE_KEY = "rbxrush_hub_state_v4";
     var points = 0;
     var savedUser = "";
     var savedId = "";
-    var lang = "en";
+    var lang = "ar";
     var logs = [];
     var taskBusy = false;
 
@@ -246,12 +772,41 @@
     var moveIv = null;
     var endTimer = null;
 
+    var GAME_RULES = {
+      reflex: { req: 7, pts: 10 },
+      number: { req: 5, pts: 12 },
+      color: { req: 5, pts: 12 },
+      xo: { req: 1, pts: 15 }
+    };
+
     var COLOR_POOL = [
       { key: "violet", en: "Violet", ar: "بنفسجي", hex: "#7c3aed" },
       { key: "cyan", en: "Cyan", ar: "سماوي", hex: "#0891b2" },
       { key: "emerald", en: "Emerald", ar: "زمردي", hex: "#059669" },
       { key: "amber", en: "Amber", ar: "ذهبي", hex: "#d97706" }
     ];
+
+    function runPreloader() {
+      var bar = document.getElementById("loaderBar");
+      var txt = document.getElementById("loaderText");
+      var pre = document.getElementById("preloader");
+      var progress = 15;
+      bar.style.width = progress + "%";
+
+      var iv = setInterval(function () {
+        progress = Math.min(100, progress + 28);
+        bar.style.width = progress + "%";
+        if (progress >= 60) {
+          txt.textContent = lang === "ar" ? "تحميل ألعاب الأركيد والمكافآت..." : "Loading arcade games & rewards...";
+        }
+        if (progress >= 100) {
+          clearInterval(iv);
+          setTimeout(function () {
+            pre.classList.add("hide");
+          }, 220);
+        }
+      }, 170);
+    }
 
     function saveState() {
       try {
@@ -391,20 +946,20 @@
       var hint = document.getElementById("gamesHint");
       if (selectedGame === "reflex") {
         hint.textContent = ar
-          ? "اضغط الأهداف المتحركة قبل انتهاء الوقت. 5 إصابات أو أكثر = +15 نقطة."
-          : "Tap moving targets before time runs out. 5+ hits = +15 PTS.";
+          ? "أصب 7 أهداف أو أكثر في 8 ثوان لربح +10 نقاط."
+          : "Hit 7+ targets in 8s to earn +10 PTS.";
       } else if (selectedGame === "number") {
         hint.textContent = ar
-          ? "اختر الرقم المطلوب بسرعة في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
-          : "Tap the requested number in 8s. 4+ right picks = +20 PTS.";
+          ? "أجب 5 مرات أو أكثر في 8 ثوان لربح +12 نقطة."
+          : "Get 5+ right in 8s to earn +12 PTS.";
       } else if (selectedGame === "color") {
         hint.textContent = ar
-          ? "اختر الزر المطابق للون المطلوب في 8 ثوان. 4 إجابات صحيحة أو أكثر = +20 نقطة."
-          : "Tap the button matching the target color in 8s. 4+ right picks = +20 PTS.";
+          ? "طابق 5 ألوان أو أكثر في 8 ثوان لربح +12 نقطة."
+          : "Match 5+ colors in 8s to earn +12 PTS.";
       } else {
         hint.textContent = ar
-          ? "العب دورك بعلامة X ضد النظام (O). الفوز = +25 نقطة."
-          : "Play as X against the bot (O). Win = +25 PTS.";
+          ? "اهزم النظام بعلامة X لربح +15 نقطة."
+          : "Beat the bot as X to earn +15 PTS.";
       }
     }
 
@@ -427,8 +982,8 @@
     function placeTarget() {
       var arena = document.getElementById("gameArena");
       var btn = document.getElementById("targetBtn");
-      var maxX = Math.max(10, arena.clientWidth - 54);
-      var maxY = Math.max(10, arena.clientHeight - 54);
+      var maxX = Math.max(10, arena.clientWidth - 56);
+      var maxY = Math.max(10, arena.clientHeight - 56);
       btn.style.left = Math.floor(Math.random() * maxX) + "px";
       btn.style.top = Math.floor(Math.random() * maxY) + "px";
       btn.style.display = "block";
@@ -540,15 +1095,18 @@
 
     function finishXoGame(result) {
       var ar = lang === "ar";
+      var reward = GAME_RULES.xo.pts;
       xoOver = true;
       gameActive = false;
       document.getElementById("startGameBtn").disabled = false;
       if (result === "X") {
         gameScore = 1;
         updateGameScoreLabel();
-        points = points + 25;
+        points = points + reward;
         updatePts();
-        var winTxt = ar ? "مبروك! فزت في X و O (+25 نقطة)" : "You won X & O! (+25 PTS)";
+        var winTxt = ar
+          ? "مبروك! فزت في إكس أو (+" + reward + " نقطة)"
+          : "You won X & O! (+" + reward + " PTS)";
         document.getElementById("gameMsg").textContent = winTxt;
         addLog(winTxt);
       } else if (result === "O") {
@@ -612,7 +1170,7 @@
 
       if (selectedGame === "reflex") {
         placeTarget();
-        moveIv = setInterval(placeTarget, 900);
+        moveIv = setInterval(placeTarget, 820);
       } else if (selectedGame === "number") {
         setupNumberRound();
       } else {
@@ -627,8 +1185,9 @@
         document.getElementById("miniGrid").style.display = "none";
         document.getElementById("startGameBtn").disabled = false;
 
-        var needed = selectedGame === "reflex" ? 5 : 4;
-        var rewardPts = selectedGame === "reflex" ? 15 : 20;
+        var rule = GAME_RULES[selectedGame] || { req: 5, pts: 12 };
+        var needed = rule.req;
+        var rewardPts = rule.pts;
 
         if (gameScore >= needed) {
           points = points + rewardPts;
@@ -734,16 +1293,28 @@
       document.documentElement.lang = ar ? "ar" : "en";
       document.documentElement.dir = ar ? "rtl" : "ltr";
       document.getElementById("langBtn").textContent = ar ? "EN" : "AR";
-      document.getElementById("guideBtn").textContent = ar ? "شرح" : "Guide";
+      document.getElementById("guideBtn").textContent = ar ? "الشرح" : "Guide";
       document.getElementById("resetBtn").textContent = ar ? "تصفير" : "Reset";
-      document.getElementById("wTitle").textContent = ar ? "مرحبا بك في RbxRush" : "Welcome to RbxRush";
+      document.getElementById("loaderText").textContent = ar ? "جاري تجهيز RbxRush Hub..." : "Preparing RbxRush Hub...";
+
+      document.getElementById("wTitle").textContent = ar ? "دليل RbxRush المتطور" : "RbxRush Advanced Guide";
       document.getElementById("wDesc").textContent = ar
-        ? "العب ألعابا سريعة وأنجز المهام وتابع نقاطك ومكافآتك بوضوح."
-        : "Play mini-games, finish quick tasks or creator submissions, and track rewards smoothly.";
-      document.getElementById("wSteps").innerHTML = ar
-        ? "1. اكتب اسم حسابك في روبلوكس أو ID وأكده.<br>2. اجمع النقاط من المهام أو الألعاب المصغّرة أو صانع المحتوى (#RbxRush).<br>3. اطلب المكافآت الجاهزة أو عبر شريط 10 إلى 10,000 روبوكس."
-        : "1. Enter your Roblox username or User ID and tap Confirm.<br>2. Earn points from Quick Tasks, Mini-Games, or Creator (#RbxRush).<br>3. Claim rewards using presets or the 10–10,000 Robux slider.";
+        ? "نظام متكامل لجمع النقاط من المهام، ألعاب الأركيد الموزونة، ومشاركة المحتوى مع تحويل سلس للمكافآت."
+        : "Complete hub to earn points from tasks, balanced arcade games, and creator posts with smooth reward tracking.";
+      document.getElementById("gSec1Title").textContent = ar ? "1. ربط بطاقة اللاعب" : "1. Player Card Setup";
+      document.getElementById("gSec1Body").innerHTML = ar
+        ? "أدخل اسم مستخدم Roblox أو رقم User ID لتأكيد جلستك وحفظ تقدمك تلقائياً دون طلب أي كلمة مرور."
+        : "Enter your Roblox username or User ID to confirm your session and save progress automatically (no password required).";
+      document.getElementById("gSec2Title").textContent = ar ? "2. نظام ألعاب الأركيد (10 – 15 نقطة)" : "2. Balanced Arcade Rewards (10 – 15 PTS)";
+      document.getElementById("gSec2Body").innerHTML = ar
+        ? "• ضغط سريع (Reflex Tap): 7 إصابات+ = +10 PTS<br>• سباق الأرقام (Number Rush): 5 إجابات+ = +12 PTS<br>• مطابقة الألوان (Color Match): 5 إجابات+ = +12 PTS<br>• إكس أو (X &amp; O): الفوز على النظام = +15 PTS"
+        : "• Reflex Tap: 7+ hits = +10 PTS<br>• Number Rush: 5+ picks = +12 PTS<br>• Color Match: 5+ picks = +12 PTS<br>• X &amp; O: Win vs Bot = +15 PTS";
+      document.getElementById("gSec3Title").textContent = ar ? "3. المهام، المحتوى، والمكافآت" : "3. Tasks, Creator & Rewards";
+      document.getElementById("gSec3Body").innerHTML = ar
+        ? "• المهام السريعة: +25 PTS لكل مهمة مكتملة.<br>• صانع المحتوى: أضف #RbxRush واذكر RbxRush (كل 100 مشاهدة = 100 PTS بحد أقصى 1000 PTS).<br>• المتجر: اختر من الباقات الجاهزة أو شريط التحديد من 10 إلى 10,000 روبوكس (100 PTS لكل 1 R$)."
+        : "• Quick Tasks: +25 PTS per completed task.<br>• Creator: Include #RbxRush &amp; mention RbxRush (100 views = 100 PTS, max 1000 PTS).<br>• Store: Claim presets or use the 10–10,000 Robux slider (100 PTS per 1 R$).";
       document.getElementById("wCloseBtn").textContent = ar ? "ابدأ الآن" : "Get Started";
+
       document.getElementById("accTitle").textContent = ar ? "بطاقة اللاعب" : "Player Card";
       document.getElementById("accHint").textContent = ar
         ? "أدخل اسم المستخدم أو رقم User ID فقط (لا نطلب كلمات مرور أبدا)."
@@ -760,10 +1331,10 @@
       document.getElementById("t1Val").textContent = ar ? "+25 نقطة" : "+25 PTS";
       if (!taskBusy) document.getElementById("t1Btn").textContent = ar ? "ابدأ" : "Start";
       document.getElementById("gamesH").textContent = ar ? "ألعاب الأركيد" : "Arcade Games";
-      document.getElementById("pickReflex").textContent = ar ? "ضغط سريع" : "Reflex Tap";
-      document.getElementById("pickNumber").textContent = ar ? "سباق الأرقام" : "Number Rush";
-      document.getElementById("pickColor").textContent = ar ? "مطابقة الألوان" : "Color Match";
-      document.getElementById("pickXo").textContent = ar ? "إكس أو (X & O)" : "X & O";
+      document.getElementById("pickReflex").textContent = ar ? "ضغط سريع (+10)" : "Reflex Tap (+10)";
+      document.getElementById("pickNumber").textContent = ar ? "سباق الأرقام (+12)" : "Number Rush (+12)";
+      document.getElementById("pickColor").textContent = ar ? "مطابقة الألوان (+12)" : "Color Match (+12)";
+      document.getElementById("pickXo").textContent = ar ? "إكس أو (+15)" : "X & O (+15)";
       document.getElementById("startGameBtn").textContent = ar ? "ابدأ الجولة" : "Start Round";
       document.getElementById("rewardsH").textContent = ar ? "متجر المكافآت" : "Rewards Store";
       document.getElementById("sliderTitle").textContent = ar ? "شريط تحديد روبوكس (10 - 10,000)" : "Custom Robux Slider (10 - 10,000)";
@@ -807,6 +1378,7 @@
     if (savedUser) document.getElementById("userInp").value = savedUser;
     if (savedId) document.getElementById("idInp").value = savedId;
     applyLang();
+    runPreloader();
   </script>
 </body>
 </html>
