@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
     #preloader.hide {
@@ -71,7 +71,7 @@
     }
 
     .loader-track {
-      width: 240px;
+      width: 250px;
       height: 7px;
       margin-top: 18px;
       border-radius: 999px;
@@ -85,7 +85,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #2563eb, #22d3ee, #8b5cf6);
-      transition: width 0.25s ease;
+      transition: width 0.35s ease;
     }
 
     .loader-status {
@@ -93,6 +93,7 @@
       font-size: 12px;
       color: #bae6fd;
       letter-spacing: 0.3px;
+      text-align: center;
     }
 
     /* Animated Brand Logo */
@@ -116,7 +117,7 @@
     }
 
     .loader-logo-img {
-      max-height: 82px;
+      max-height: 86px;
       padding: 6px 12px;
       border-radius: 16px;
     }
@@ -506,7 +507,7 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 20px;
       padding: 20px;
-      max-width: 470px;
+      max-width: 490px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -541,43 +542,47 @@
     <div class="loader-track">
       <div id="loaderBar" class="loader-fill"></div>
     </div>
-    <div id="loaderText" class="loader-status">جاري تجهيز RbxRush Hub...</div>
+    <div id="loaderText" class="loader-status">Initializing RbxRush Hub...</div>
   </div>
 
   <!-- Advanced Guide Modal -->
   <div id="welcomeModal">
     <div class="modal-card">
       <div class="top">
-        <h2 id="wTitle" style="margin:0; font-size:19px;">دليل RbxRush المتطور</h2>
-        <span class="badge">v4.0</span>
+        <h2 id="wTitle" style="margin:0; font-size:19px;">RbxRush Walkthrough &amp; Button Guide</h2>
+        <span class="badge">v4.1</span>
       </div>
-      <p id="wDesc" class="hint">نظام متكامل لجمع النقاط من المهام، ألعاب الأركيد الموزونة، ومشاركة المحتوى مع تحويل سلس للمكافآت.</p>
+      <p id="wDesc" class="hint">Follow this quick guide when you enter: what to do first, what to tap, and what every button does.</p>
 
       <div class="guide-section">
-        <div id="gSec1Title" class="guide-title">1. ربط بطاقة اللاعب</div>
-        <div id="gSec1Body" class="hint" style="margin:0;">أدخل اسم مستخدم Roblox أو رقم User ID لتأكيد جلستك وحفظ تقدمك تلقائياً دون طلب أي كلمة مرور.</div>
+        <div id="gSec1Title" class="guide-title">1. What To Do First</div>
+        <div id="gSec1Body" class="hint" style="margin:0;">
+          • Enter your Roblox Username or User ID in <b>Player Card</b> and tap <b>Confirm Account</b> (no password ever).<br>
+          • Earn points from <b>Tasks</b>, <b>Games</b>, or <b>Creator</b>, then redeem in <b>Rewards</b>.
+        </div>
       </div>
 
       <div class="guide-section">
-        <div id="gSec2Title" class="guide-title">2. نظام ألعاب الأركيد (10 – 15 نقطة)</div>
+        <div id="gSec2Title" class="guide-title">2. Top &amp; Account Buttons</div>
         <div id="gSec2Body" class="hint" style="margin:0;">
-          • ضغط سريع (Reflex Tap): 7 إصابات+ = +10 PTS<br>
-          • سباق الأرقام (Number Rush): 5 إجابات+ = +12 PTS<br>
-          • مطابقة الألوان (Color Match): 5 إجابات+ = +12 PTS<br>
-          • إكس أو (X &amp; O): الفوز على النظام = +15 PTS
+          • <b>Guide</b>: Reopens this walkthrough anytime.<br>
+          • <b>AR / EN</b>: Switches the entire interface between English and Arabic.<br>
+          • <b>Reset</b>: Clears your saved points, account info, and activity log.<br>
+          • <b>Confirm Account</b>: Locks in your Roblox username or User ID for reward claims.
         </div>
       </div>
 
       <div class="guide-section">
-        <div id="gSec3Title" class="guide-title">3. المهام، المحتوى، والمكافآت</div>
+        <div id="gSec3Title" class="guide-title">3. Tabs &amp; Action Buttons</div>
         <div id="gSec3Body" class="hint" style="margin:0;">
-          • المهام السريعة: +25 PTS لكل مهمة مكتملة.<br>
-          • صانع المحتوى: أضف #RbxRush واذكر RbxRush (كل 100 مشاهدة = 100 PTS بحد أقصى 1000 PTS).<br>
-          • المتجر: اختر من الباقات الجاهزة أو شريط التحديد من 10 إلى 10,000 روبوكس (100 PTS لكل 1 R$).
+          • <b>Tasks tab &rarr; Start</b>: Runs a 3-second quick task for <b>+25 PTS</b>.<br>
+          • <b>Games tab &rarr; Game Picker &amp; Start Round</b>: Pick Reflex Tap (7+ hits = +10 PTS), Number Rush (5+ right = +12 PTS), Color Match (5+ right = +12 PTS), or X &amp; O (win vs bot = +15 PTS), then tap <b>Start Round</b>.<br>
+          • <b>Rewards tab &rarr; Slider &amp; Claim buttons</b>: Slide from 10 to 10,000 R$ (100 PTS per 1 R$) and tap <b>Claim Custom Robux</b>, or tap a preset button (<b>Claim 10 / 25 / 50 / Claim</b>).<br>
+          • <b>Creator tab &rarr; Verify Video</b>: Checks your https:// link, #RbxRush / RbxRush mention, and views (100 views = 100 PTS, max 1000 PTS).
         </div>
       </div>
 
-      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">ابدأ الآن</button>
+      <button id="wCloseBtn" class="btn btn-accent" type="button" onclick="closeWelcome()">Got It — Start Now</button>
     </div>
   </div>
 
@@ -590,66 +595,66 @@
         </div>
         <div>
           <div style="font-size:11px; font-weight:800; color:#38bdf8; letter-spacing:0.6px;">ARCADE HUB</div>
-          <div id="accStatus" class="hint" style="margin:0;">حساب ضيف</div>
+          <div id="accStatus" class="hint" style="margin:0;">Guest Account</div>
         </div>
       </div>
 
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">الشرح</button>
-        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">EN</button>
-        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">تصفير</button>
-        <div id="ptsBadge" class="pts-pill">0 نقطة</div>
+        <button id="guideBtn" class="btn btn-gray btn-sm" type="button" onclick="openWelcome()">Guide</button>
+        <button id="langBtn" class="btn btn-gray btn-sm" type="button" onclick="toggleLang()">AR</button>
+        <button id="resetBtn" class="btn btn-gray btn-sm" type="button" onclick="resetSession()">Reset</button>
+        <div id="ptsBadge" class="pts-pill">0 PTS</div>
       </div>
     </div>
 
     <div class="box">
       <div class="top">
-        <h3 id="accTitle" style="margin:0; font-size:16px;">بطاقة اللاعب</h3>
-        <span id="goalText" class="hint" style="margin:0;">الهدف: 0 / 1000 نقطة</span>
+        <h3 id="accTitle" style="margin:0; font-size:16px;">Player Card</h3>
+        <span id="goalText" class="hint" style="margin:0;">Goal: 0 / 1000 PTS</span>
       </div>
       <div class="prog-wrap">
         <div id="goalBar" class="prog-fill"></div>
       </div>
-      <div id="accHint" class="hint">أدخل اسم المستخدم أو رقم User ID فقط (لا نطلب كلمات مرور أبدا).</div>
-      <input id="userInp" type="text" placeholder="اسم حسابك في روبلوكس">
-      <input id="idInp" type="number" placeholder="اختياري: رقم User ID">
-      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">تأكيد الحساب</button>
+      <div id="accHint" class="hint">Enter your Roblox username or User ID (no password required).</div>
+      <input id="userInp" type="text" placeholder="Roblox Username">
+      <input id="idInp" type="number" placeholder="Optional: Roblox User ID">
+      <button id="confirmAccBtn" class="btn btn-accent" type="button" onclick="confirmAcc()">Confirm Account</button>
       <div id="accMsg" class="msg"></div>
     </div>
 
     <div class="tabs">
-      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">المهام</button>
-      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">ألعاب</button>
-      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">المكافآت</button>
-      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">محتوى</button>
+      <button id="tabTasks" class="tab active" type="button" onclick="openTab('tasks')">Tasks</button>
+      <button id="tabGames" class="tab" type="button" onclick="openTab('games')">Games</button>
+      <button id="tabRewards" class="tab" type="button" onclick="openTab('rewards')">Rewards</button>
+      <button id="tabCreator" class="tab" type="button" onclick="openTab('creator')">Creator</button>
     </div>
 
     <div id="secTasks" class="box">
-      <h3 id="tasksH" style="margin:0; font-size:16px;">المهام السريعة</h3>
+      <h3 id="tasksH" style="margin:0; font-size:16px;">Quick Tasks</h3>
       <div class="row">
         <div>
-          <div id="t1Name" style="font-weight:700;">مهمة سريعة (3 ثوان)</div>
-          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 نقطة</div>
+          <div id="t1Name" style="font-weight:700;">Quick Task (3s)</div>
+          <div id="t1Val" class="hint" style="color:#5eead4; margin:0;">+25 PTS</div>
         </div>
-        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">ابدأ</button>
+        <button id="t1Btn" class="btn btn-teal" type="button" onclick="runTask()">Start</button>
       </div>
       <div id="taskMsg" class="msg"></div>
     </div>
 
     <div id="secGames" class="box" style="display:none;">
       <div class="top">
-        <h3 id="gamesH" style="margin:0; font-size:16px;">ألعاب الأركيد</h3>
-        <span id="gameScoreLbl" class="badge">النقاط: 0</span>
+        <h3 id="gamesH" style="margin:0; font-size:16px;">Arcade Games</h3>
+        <span id="gameScoreLbl" class="badge">Score: 0</span>
       </div>
 
       <div class="game-picker">
-        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">ضغط سريع (+10)</button>
-        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">سباق الأرقام (+12)</button>
-        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">مطابقة الألوان (+12)</button>
-        <button id="pickXo" class="g-pick" type="button" onclick="selectGame('xo')">إكس أو (+15)</button>
+        <button id="pickReflex" class="g-pick active" type="button" onclick="selectGame('reflex')">Reflex Tap (+10)</button>
+        <button id="pickNumber" class="g-pick" type="button" onclick="selectGame('number')">Number Rush (+12)</button>
+        <button id="pickColor" class="g-pick" type="button" onclick="selectGame('color')">Color Match (+12)</button>
+        <button id="pickXo" class="g-pick" type="button" onclick="selectGame('xo')">X &amp; O (+15)</button>
       </div>
 
-      <div id="gamesHint" class="hint">أصب 7 أهداف أو أكثر في 8 ثوان لربح +10 نقاط.</div>
+      <div id="gamesHint" class="hint">Hit 7+ targets in 8s to earn +10 PTS.</div>
 
       <div class="arena" id="gameArena">
         <button id="targetBtn" class="target" type="button" onclick="hitTarget()">TAP</button>
@@ -658,25 +663,25 @@
         <div id="xoBoard" class="xo-board" style="display:none;"></div>
       </div>
 
-      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">ابدأ الجولة</button>
+      <button id="startGameBtn" class="btn btn-accent" type="button" onclick="startGame()">Start Round</button>
       <div id="gameMsg" class="msg"></div>
     </div>
 
     <div id="secRewards" class="box" style="display:none;">
-      <h3 id="rewardsH" style="margin:0; font-size:16px;">متجر المكافآت</h3>
+      <h3 id="rewardsH" style="margin:0; font-size:16px;">Rewards Store</h3>
 
       <div class="slider-box">
         <div class="top">
-          <span id="sliderTitle" style="font-weight:700;">شريط تحديد روبوكس (10 - 10,000)</span>
+          <span id="sliderTitle" style="font-weight:700;">Custom Robux Slider (10 - 10,000)</span>
           <span id="sliderRobuxLbl" class="badge">10 R$</span>
         </div>
         <input id="rbxSlider" type="range" min="10" max="10000" step="10" value="10" oninput="updateSliderUI()">
         <div class="top" style="margin-top:4px;">
           <span class="hint" style="margin:0;">10 R$</span>
-          <span id="sliderCostLbl" class="hint" style="color:#fbbf24; font-weight:700; margin:0;">التكلفة: 1000 نقطة</span>
+          <span id="sliderCostLbl" class="hint" style="color:#fbbf24; font-weight:700; margin:0;">Cost: 1000 PTS</span>
           <span class="hint" style="margin:0;">10,000 R$</span>
         </div>
-        <button id="claimSliderBtn" class="btn btn-accent" type="button" onclick="claimSliderRobux()">طلب الكمية المحددة</button>
+        <button id="claimSliderBtn" class="btn btn-accent" type="button" onclick="claimSliderRobux()">Claim Custom Robux</button>
       </div>
 
       <div class="row">
@@ -684,82 +689,81 @@
           <div style="font-weight:700;">10 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">1000 PTS</div>
         </div>
-        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">طلب 10</button>
+        <button id="r10Btn" class="btn btn-teal" type="button" onclick="doRedeem('10 R$', 1000)">Claim 10</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:700;">25 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">2500 PTS</div>
         </div>
-        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2500)">طلب 25</button>
+        <button id="r25Btn" class="btn btn-teal" type="button" onclick="doRedeem('25 R$', 2500)">Claim 25</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:700;">50 Robux</div>
           <div class="hint" style="color:#fbbf24; margin:0;">5000 PTS</div>
         </div>
-        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 5000)">طلب 50</button>
+        <button id="r50Btn" class="btn btn-teal" type="button" onclick="doRedeem('50 R$', 5000)">Claim 50</button>
       </div>
       <div class="row">
         <div>
           <div style="font-weight:700;">App Bonus</div>
           <div class="hint" style="color:#fbbf24; margin:0;">500 PTS</div>
         </div>
-        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">طلب</button>
+        <button id="rAppBtn" class="btn btn-teal" type="button" onclick="doRedeem('App Bonus', 500)">Claim</button>
       </div>
       <div id="rewardMsg" class="msg"></div>
     </div>
 
     <div id="secCreator" class="box" style="display:none;">
-      <h3 id="creatorH" style="margin:0; font-size:16px;">صانع المحتوى</h3>
-      <div id="creatorHint" class="hint">ضع <strong>#RbxRush</strong> واذكر RbxRush في الوصف. كل 100 مشاهدة = 100 نقطة (بحد أقصى 1000 نقطة).</div>
+      <h3 id="creatorH" style="margin:0; font-size:16px;">Content Creator</h3>
+      <div id="creatorHint" class="hint">Include <strong>#RbxRush</strong> and mention RbxRush. 100 views = 100 PTS (max 1000 PTS).</div>
       <input id="vidUrl" type="text" placeholder="https://...">
-      <textarea id="vidDesc" rows="2" placeholder="وصف الفيديو مع #RbxRush"></textarea>
-      <input id="vidViews" type="number" placeholder="المشاهدات المؤكدة (مثال: 300)">
-      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">فحص الفيديو</button>
+      <textarea id="vidDesc" rows="2" placeholder="Video caption with #RbxRush"></textarea>
+      <input id="vidViews" type="number" placeholder="Verified views (e.g. 300)">
+      <button id="vidBtn" class="btn btn-accent" type="button" onclick="verifyVid()">Verify Video</button>
       <div id="creatorMsg" class="msg"></div>
     </div>
 
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel1">إعلان تجريبي - بانر</span>
+        <span class="ad-label" id="adLabel1">Test Ad - Banner</span>
         <span class="ad-label">320x50 Preview</span>
       </div>
       <div class="demo-ad-card">
         <div>
-          <div class="demo-ad-title" id="demoTitle1">مساحة إعلانية تجريبية</div>
-          <div class="demo-ad-sub" id="demoSub1">معاينة مكان إعلان غير مزعج على الجوال</div>
+          <div class="demo-ad-title" id="demoTitle1">RbxRush Creator Spotlight</div>
+          <div class="demo-ad-sub" id="demoSub1">Non-intrusive banner placement preview</div>
         </div>
-        <div class="demo-ad-tag" id="demoTag1">تجريبي</div>
+        <div class="demo-ad-tag" id="demoTag1">TEST AD</div>
       </div>
     </div>
 
     <div class="box">
-      <h3 id="logH" style="margin:0; font-size:16px;">سجل العمليات</h3>
-      <div id="logBox" class="hint">لا توجد عمليات بعد.</div>
+      <h3 id="logH" style="margin:0; font-size:16px;">Activity Log</h3>
+      <div id="logBox" class="hint">No activity yet.</div>
     </div>
 
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel2">إعلان تجريبي - أسفل الصفحة</span>
+        <span class="ad-label" id="adLabel2">Test Ad - Footer</span>
         <span class="ad-label">Clean Placement</span>
       </div>
       <div class="demo-ad-card">
         <div>
-          <div class="demo-ad-title" id="demoTitle2">بانر سفلي هادئ</div>
-          <div class="demo-ad-sub" id="demoSub2">مفصول عن الأزرار ولا يغطي المحتوى</div>
+          <div class="demo-ad-title" id="demoTitle2">Clean Footer Ad Slot</div>
+          <div class="demo-ad-sub" id="demoSub2">Keeps buttons clear and uncluttered</div>
         </div>
-        <div class="demo-ad-tag" id="demoTag2">تجريبي</div>
+        <div class="demo-ad-tag" id="demoTag2">TEST AD</div>
       </div>
     </div>
   </div>
-
-  <script>
+    <script>
     var STORAGE_KEY = "rbxrush_hub_state_v4";
     var points = 0;
     var savedUser = "";
     var savedId = "";
-    var lang = "ar";
+    var lang = "en";
     var logs = [];
     var taskBusy = false;
 
@@ -790,22 +794,25 @@
       var bar = document.getElementById("loaderBar");
       var txt = document.getElementById("loaderText");
       var pre = document.getElementById("preloader");
-      var progress = 15;
+      var progress = 12;
       bar.style.width = progress + "%";
 
       var iv = setInterval(function () {
-        progress = Math.min(100, progress + 28);
+        progress = Math.min(100, progress + 18);
         bar.style.width = progress + "%";
-        if (progress >= 60) {
-          txt.textContent = lang === "ar" ? "تحميل ألعاب الأركيد والمكافآت..." : "Loading arcade games & rewards...";
+        if (progress >= 35 && progress < 75) {
+          txt.textContent = lang === "ar" ? "جاري تجهيز المهام وألعاب الأركيد..." : "Loading tasks & arcade games...";
+        } else if (progress >= 75) {
+          txt.textContent = lang === "ar" ? "جاري فتح دليل الأزرار والشرح..." : "Opening button guide & walkthrough...";
         }
         if (progress >= 100) {
           clearInterval(iv);
           setTimeout(function () {
             pre.classList.add("hide");
-          }, 220);
+            openWelcome();
+          }, 450);
         }
-      }, 170);
+      }, 650);
     }
 
     function saveState() {
@@ -1292,28 +1299,27 @@
       var ar = lang === "ar";
       document.documentElement.lang = ar ? "ar" : "en";
       document.documentElement.dir = ar ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = ar ? "EN" : "AR";
-      document.getElementById("guideBtn").textContent = ar ? "الشرح" : "Guide";
+      document.getElementById("langBtn").textContent = ar ? "EN" : "AR";      document.getElementById("guideBtn").textContent = ar ? "الشرح" : "Guide";
       document.getElementById("resetBtn").textContent = ar ? "تصفير" : "Reset";
-      document.getElementById("loaderText").textContent = ar ? "جاري تجهيز RbxRush Hub..." : "Preparing RbxRush Hub...";
+      document.getElementById("loaderText").textContent = ar ? "جاري تجهيز RbxRush Hub..." : "Initializing RbxRush Hub...";
 
-      document.getElementById("wTitle").textContent = ar ? "دليل RbxRush المتطور" : "RbxRush Advanced Guide";
+      document.getElementById("wTitle").textContent = ar ? "دليل البدء وشرح كل زر" : "RbxRush Walkthrough & Button Guide";
       document.getElementById("wDesc").textContent = ar
-        ? "نظام متكامل لجمع النقاط من المهام، ألعاب الأركيد الموزونة، ومشاركة المحتوى مع تحويل سلس للمكافآت."
-        : "Complete hub to earn points from tasks, balanced arcade games, and creator posts with smooth reward tracking.";
-      document.getElementById("gSec1Title").textContent = ar ? "1. ربط بطاقة اللاعب" : "1. Player Card Setup";
+        ? "هذا الدليل يشرح لك أول ما تدخل: ماذا تفعل، ماذا تضغط، ومهمة كل زر في الموقع."
+        : "Follow this quick guide when you enter: what to do first, what to tap, and what every button does.";
+      document.getElementById("gSec1Title").textContent = ar ? "1. ماذا تفعل أول ما تدخل؟" : "1. What To Do First";
       document.getElementById("gSec1Body").innerHTML = ar
-        ? "أدخل اسم مستخدم Roblox أو رقم User ID لتأكيد جلستك وحفظ تقدمك تلقائياً دون طلب أي كلمة مرور."
-        : "Enter your Roblox username or User ID to confirm your session and save progress automatically (no password required).";
-      document.getElementById("gSec2Title").textContent = ar ? "2. نظام ألعاب الأركيد (10 – 15 نقطة)" : "2. Balanced Arcade Rewards (10 – 15 PTS)";
+        ? "• اكتب اسم حسابك في روبلوكس أو رقم User ID في <b>بطاقة اللاعب</b> ثم اضغط <b>تأكيد الحساب</b> (بدون كلمة مرور).<br>• اجمع النقاط من <b>المهام</b> أو <b>الألعاب</b> أو <b>المحتوى</b> ثم اطلب المكافأة من <b>المكافآت</b>."
+        : "• Enter your Roblox Username or User ID in <b>Player Card</b> and tap <b>Confirm Account</b> (no password ever).<br>• Earn points from <b>Tasks</b>, <b>Games</b>, or <b>Creator</b>, then redeem in <b>Rewards</b>.";
+      document.getElementById("gSec2Title").textContent = ar ? "2. أزرار الشريط العلوي والحساب" : "2. Top & Account Buttons";
       document.getElementById("gSec2Body").innerHTML = ar
-        ? "• ضغط سريع (Reflex Tap): 7 إصابات+ = +10 PTS<br>• سباق الأرقام (Number Rush): 5 إجابات+ = +12 PTS<br>• مطابقة الألوان (Color Match): 5 إجابات+ = +12 PTS<br>• إكس أو (X &amp; O): الفوز على النظام = +15 PTS"
-        : "• Reflex Tap: 7+ hits = +10 PTS<br>• Number Rush: 5+ picks = +12 PTS<br>• Color Match: 5+ picks = +12 PTS<br>• X &amp; O: Win vs Bot = +15 PTS";
-      document.getElementById("gSec3Title").textContent = ar ? "3. المهام، المحتوى، والمكافآت" : "3. Tasks, Creator & Rewards";
+        ? "• <b>الشرح</b>: يفتح هذا الدليل في أي وقت.<br>• <b>AR / EN</b>: يحوّل واجهة الموقع بالكامل بين الإنجليزية والعربية.<br>• <b>تصفير</b>: يمسح نقاطك وبيانات الحساب وسجل العمليات.<br>• <b>تأكيد الحساب</b>: يثبت اسم المستخدم أو الـ ID لصرف المكافآت."
+        : "• <b>Guide</b>: Reopens this walkthrough anytime.<br>• <b>AR / EN</b>: Switches the entire interface between English and Arabic.<br>• <b>Reset</b>: Clears your saved points, account info, and activity log.<br>• <b>Confirm Account</b>: Locks in your Roblox username or User ID for reward claims.";
+      document.getElementById("gSec3Title").textContent = ar ? "3. التبويبات وأزرار التنفيذ" : "3. Tabs & Action Buttons";
       document.getElementById("gSec3Body").innerHTML = ar
-        ? "• المهام السريعة: +25 PTS لكل مهمة مكتملة.<br>• صانع المحتوى: أضف #RbxRush واذكر RbxRush (كل 100 مشاهدة = 100 PTS بحد أقصى 1000 PTS).<br>• المتجر: اختر من الباقات الجاهزة أو شريط التحديد من 10 إلى 10,000 روبوكس (100 PTS لكل 1 R$)."
-        : "• Quick Tasks: +25 PTS per completed task.<br>• Creator: Include #RbxRush &amp; mention RbxRush (100 views = 100 PTS, max 1000 PTS).<br>• Store: Claim presets or use the 10–10,000 Robux slider (100 PTS per 1 R$).";
-      document.getElementById("wCloseBtn").textContent = ar ? "ابدأ الآن" : "Get Started";
+        ? "• تبويب <b>المهام &rarr; ابدأ</b>: يشغّل مهمة 3 ثوانٍ ويعطيك <b>+25 نقطة</b>.<br>• تبويب <b>الألعاب &rarr; اختيار اللعبة وابدأ الجولة</b>: اختر ضغط سريع (7+ = +10)، سباق الأرقام (5+ = +12)، مطابقة الألوان (5+ = +12)، أو إكس أو (الفوز = +15)، ثم اضغط <b>ابدأ الجولة</b>.<br>• تبويب <b>المكافآت &rarr; الشريط وأزرار الطلب</b>: حدد من 10 إلى 10,000 روبوكس (100 نقطة لكل 1 R$) واضغط <b>طلب الكمية المحددة</b> أو اضغط باقة جاهزة.<br>• تبويب <b>المحتوى &rarr; فحص الفيديو</b>: يتحقق من رابط https:// ووسم #RbxRush وعدد المشاهدات (كل 100 مشاهدة = 100 نقطة بحد أقصى 1000 نقطة)."
+        : "• <b>Tasks tab &rarr; Start</b>: Runs a 3-second quick task for <b>+25 PTS</b>.<br>• <b>Games tab &rarr; Game Picker &amp; Start Round</b>: Pick Reflex Tap (7+ hits = +10 PTS), Number Rush (5+ right = +12 PTS), Color Match (5+ right = +12 PTS), or X &amp; O (win vs bot = +15 PTS), then tap <b>Start Round</b>.<br>• <b>Rewards tab &rarr; Slider &amp; Claim buttons</b>: Slide from 10 to 10,000 R$ (100 PTS per 1 R$) and tap <b>Claim Custom Robux</b>, or tap a preset button (<b>Claim 10 / 25 / 50 / Claim</b>).<br>• <b>Creator tab &rarr; Verify Video</b>: Checks your https:// link, #RbxRush / RbxRush mention, and views (100 views = 100 PTS, max 1000 PTS).";
+      document.getElementById("wCloseBtn").textContent = ar ? "فهمت — ابدأ الآن" : "Got It — Start Now";
 
       document.getElementById("accTitle").textContent = ar ? "بطاقة اللاعب" : "Player Card";
       document.getElementById("accHint").textContent = ar
