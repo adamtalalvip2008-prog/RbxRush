@@ -443,10 +443,10 @@
     }
 
     .ad-wrap {
-      background: rgba(11, 17, 36, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.18);
+      background: rgba(11, 17, 36, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 15px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 12px;
     }
 
@@ -454,36 +454,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .ad-label {
       font-size: 10px;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: #94a3b8;
       text-transform: uppercase;
+      font-weight: 700;
     }
 
     .demo-ad-card {
-      min-height: 54px;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 11px;
-      padding: 10px 12px;
+      min-height: 62px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .demo-ad-title { font-size: 13px; font-weight: 700; color: #f8fafc; }
-    .demo-ad-sub { font-size: 11px; color: #bae6fd; margin-top: 2px; }
+    .demo-ad-card:hover {
+      transform: translateY(-1px);
+      border-color: #67e8f9;
+    }
+
+    .demo-ad-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .demo-ad-sub { font-size: 11px; color: #bae6fd; margin-top: 3px; }
     .demo-ad-tag {
       font-size: 11px;
-      font-weight: 700;
-      color: #5eead4;
-      background: rgba(20, 184, 166, 0.16);
-      border: 1px solid rgba(94, 234, 212, 0.4);
+      font-weight: 800;
+      color: #09132c;
+      background: #fbbf24;
       padding: 5px 9px;
       border-radius: 8px;
       white-space: nowrap;
@@ -550,7 +559,7 @@
     <div class="modal-card">
       <div class="top">
         <h2 id="wTitle" style="margin:0; font-size:19px;">RbxRush Walkthrough &amp; Button Guide</h2>
-        <span class="badge">v4.1</span>
+        <span class="badge">v4.3</span>
       </div>
       <p id="wDesc" class="hint">Follow this quick guide when you enter: what to do first, what to tap, and what every button does.</p>
 
@@ -725,18 +734,23 @@
       <div id="creatorMsg" class="msg"></div>
     </div>
 
+    <!-- Test Ad Slot 1 -->
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel1">Test Ad - Banner</span>
-        <span class="ad-label">320x50 Preview</span>
-      </div>
-      <div class="demo-ad-card">
-        <div>
-          <div class="demo-ad-title" id="demoTitle1">RbxRush Creator Spotlight</div>
-          <div class="demo-ad-sub" id="demoSub1">Non-intrusive banner placement preview</div>
+        <span class="ad-label" id="adLabel1">Demo Ad Slot #1</span>
+        <div style="display:flex; gap:6px;">
+          <button id="cycleAd1Btn" class="btn btn-gray btn-sm" type="button" onclick="cycleDemoAd(1)">Next Demo</button>
+          <button id="openAd1Btn" class="btn btn-teal btn-sm" type="button" onclick="previewDemoAd(1)">Preview</button>
         </div>
-        <div class="demo-ad-tag" id="demoTag1">TEST AD</div>
       </div>
+      <div id="adCard1" class="demo-ad-card" onclick="previewDemoAd(1)">
+        <div>
+          <div class="demo-ad-title" id="demoTitle1">Temu-Style Demo Deal (Test Only)</div>
+          <div class="demo-ad-sub" id="demoSub1">Simulated flash-sale banner to verify ad rendering</div>
+        </div>
+        <div class="demo-ad-tag" id="demoTag1">DEMO AD</div>
+      </div>
+      <div id="adStatus1" class="msg" style="font-size:12px;"></div>
     </div>
 
     <div class="box">
@@ -744,18 +758,23 @@
       <div id="logBox" class="hint">No activity yet.</div>
     </div>
 
+    <!-- Test Ad Slot 2 -->
     <div class="ad-wrap">
       <div class="ad-top">
-        <span class="ad-label" id="adLabel2">Test Ad - Footer</span>
-        <span class="ad-label">Clean Placement</span>
-      </div>
-      <div class="demo-ad-card">
-        <div>
-          <div class="demo-ad-title" id="demoTitle2">Clean Footer Ad Slot</div>
-          <div class="demo-ad-sub" id="demoSub2">Keeps buttons clear and uncluttered</div>
+        <span class="ad-label" id="adLabel2">Demo Ad Slot #2</span>
+        <div style="display:flex; gap:6px;">
+          <button id="cycleAd2Btn" class="btn btn-gray btn-sm" type="button" onclick="cycleDemoAd(2)">Next Demo</button>
+          <button id="openAd2Btn" class="btn btn-teal btn-sm" type="button" onclick="previewDemoAd(2)">Preview</button>
         </div>
-        <div class="demo-ad-tag" id="demoTag2">TEST AD</div>
       </div>
+      <div id="adCard2" class="demo-ad-card" onclick="previewDemoAd(2)">
+        <div>
+          <div class="demo-ad-title" id="demoTitle2">Trendyol-Style Demo Promo (Test Only)</div>
+          <div class="demo-ad-sub" id="demoSub2">Simulated shopping slot to test layout &amp; clicks</div>
+        </div>
+        <div class="demo-ad-tag" id="demoTag2">DEMO AD</div>
+      </div>
+      <div id="adStatus2" class="msg" style="font-size:12px;"></div>
     </div>
   </div>
     <script>
@@ -775,6 +794,36 @@
     var xoOver = false;
     var moveIv = null;
     var endTimer = null;
+
+    var adIndex1 = 0;
+    var adIndex2 = 1;
+
+    var DEMO_ADS = [
+      {
+        tag: "DEMO AD",
+        accent: "#fbbf24",
+        titleEn: "Temu-Style Demo Deal (Test Only)",
+        titleAr: "عرض تجريبي بنمط تيمو (للمعاينة فقط)",
+        subEn: "Simulated flash-sale banner to verify ad rendering",
+        subAr: "بانر تجريبي لمحاكاة عروض التسوق والتأكد من الظهور"
+      },
+      {
+        tag: "TEST SLOT",
+        accent: "#38bdf8",
+        titleEn: "Trendyol-Style Demo Promo (Test Only)",
+        titleAr: "عرض تجريبي بنمط ترنديول (للمعاينة فقط)",
+        subEn: "Simulated shopping slot to test layout & clicks",
+        subAr: "مساحة تجريبية لاختبار التنسيق واستجابة الضغط"
+      },
+      {
+        tag: "UI PREVIEW",
+        accent: "#34d399",
+        titleEn: "RbxRush Arcade Spotlight (Demo)",
+        titleAr: "بطاقة إعلانية تجريبية للأركيد",
+        subEn: "Sample sponsor card with clean mobile spacing",
+        subAr: "بطاقة معاينة للتأكد من وضوح النصوص على الجوال"
+      }
+    ];
 
     var GAME_RULES = {
       reflex: { req: 7, pts: 10 },
@@ -835,9 +884,55 @@
         if (typeof data.points === "number" && data.points >= 0) points = data.points;
         if (typeof data.savedUser === "string") savedUser = data.savedUser;
         if (typeof data.savedId === "string") savedId = data.savedId;
-        if (data.lang === "ar" || data.lang === "en") lang = data.lang;
         if (Array.isArray(data.logs)) logs = data.logs.slice(0, 15);
       } catch (e) {}
+      // Keep English as the default initial language on load
+      lang = "en";
+    }
+
+    function renderDemoAds() {
+      var ar = lang === "ar";
+      var ad1 = DEMO_ADS[adIndex1 % DEMO_ADS.length];
+      var ad2 = DEMO_ADS[adIndex2 % DEMO_ADS.length];
+
+      document.getElementById("demoTitle1").textContent = ar ? ad1.titleAr : ad1.titleEn;
+      document.getElementById("demoSub1").textContent = ar ? ad1.subAr : ad1.subEn;
+      var tag1 = document.getElementById("demoTag1");
+      tag1.textContent = ad1.tag;
+      tag1.style.background = ad1.accent;
+
+      document.getElementById("demoTitle2").textContent = ar ? ad2.titleAr : ad2.titleEn;
+      document.getElementById("demoSub2").textContent = ar ? ad2.subAr : ad2.subEn;
+      var tag2 = document.getElementById("demoTag2");
+      tag2.textContent = ad2.tag;
+      tag2.style.background = ad2.accent;
+    }
+
+    function cycleDemoAd(slot) {
+      if (slot === 1) {
+        adIndex1 = (adIndex1 + 1) % DEMO_ADS.length;
+        renderDemoAds();
+        document.getElementById("adStatus1").textContent = lang === "ar"
+          ? "تم التبديل إلى إعلان تجريبي #" + (adIndex1 + 1)
+          : "Switched to demo ad #" + (adIndex1 + 1);
+      } else {
+        adIndex2 = (adIndex2 + 1) % DEMO_ADS.length;
+        renderDemoAds();
+        document.getElementById("adStatus2").textContent = lang === "ar"
+          ? "تم التبديل إلى إعلان تجريبي #" + (adIndex2 + 1)
+          : "Switched to demo ad #" + (adIndex2 + 1);
+      }
+    }
+
+    function previewDemoAd(slot) {
+      var ar = lang === "ar";
+      var ad = slot === 1 ? DEMO_ADS[adIndex1 % DEMO_ADS.length] : DEMO_ADS[adIndex2 % DEMO_ADS.length];
+      var statusEl = document.getElementById(slot === 1 ? "adStatus1" : "adStatus2");
+      var msg = ar
+        ? "معاينة تجريبية فقط: (" + ad.titleAr + ") — لا توجد أرباح حقيقية."
+        : "Demo preview only: (" + ad.titleEn + ") — no real payout.";
+      statusEl.textContent = msg;
+      addLog(ar ? "معاينة إعلان تجريبي في الخانة #" + slot : "Previewed demo ad in slot #" + slot);
     }
 
     function closeWelcome() {
@@ -1224,7 +1319,7 @@
       var val = parseInt(document.getElementById("rbxSlider").value || "10", 10);
       if (isNaN(val) || val < 10 || val > 10000) return;
       doRedeem(val + " R$", val * 100);
-    }
+      }
 
     function doRedeem(item, cost) {
       var msg = document.getElementById("rewardMsg");
@@ -1289,6 +1384,8 @@
       document.getElementById("rewardMsg").textContent = "";
       document.getElementById("creatorMsg").textContent = "";
       document.getElementById("gameMsg").textContent = "";
+      document.getElementById("adStatus1").textContent = "";
+      document.getElementById("adStatus2").textContent = "";
       renderAccountStatus();
       renderLogs();
       updatePts();
@@ -1299,7 +1396,8 @@
       var ar = lang === "ar";
       document.documentElement.lang = ar ? "ar" : "en";
       document.documentElement.dir = ar ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = ar ? "EN" : "AR";      document.getElementById("guideBtn").textContent = ar ? "الشرح" : "Guide";
+      document.getElementById("langBtn").textContent = ar ? "EN" : "AR";
+      document.getElementById("guideBtn").textContent = ar ? "الشرح" : "Guide";
       document.getElementById("resetBtn").textContent = ar ? "تصفير" : "Reset";
       document.getElementById("loaderText").textContent = ar ? "جاري تجهيز RbxRush Hub..." : "Initializing RbxRush Hub...";
 
@@ -1357,15 +1455,14 @@
       document.getElementById("vidDesc").placeholder = ar ? "وصف الفيديو مع #RbxRush" : "Video caption with #RbxRush";
       document.getElementById("vidViews").placeholder = ar ? "المشاهدات المؤكدة (مثال: 300)" : "Verified views (e.g. 300)";
       document.getElementById("vidBtn").textContent = ar ? "فحص الفيديو" : "Verify Video";
-      document.getElementById("adLabel1").textContent = ar ? "إعلان تجريبي - بانر" : "Test Ad - Banner";
-      document.getElementById("adLabel2").textContent = ar ? "إعلان تجريبي - أسفل الصفحة" : "Test Ad - Footer";
-      document.getElementById("demoTitle1").textContent = ar ? "مساحة إعلانية تجريبية" : "RbxRush Creator Spotlight";
-      document.getElementById("demoSub1").textContent = ar ? "معاينة مكان إعلان غير مزعج على الجوال" : "Non-intrusive banner placement preview";
-      document.getElementById("demoTag1").textContent = ar ? "تجريبي" : "TEST AD";
-      document.getElementById("demoTitle2").textContent = ar ? "بانر سفلي هادئ" : "Clean Footer Ad Slot";
-      document.getElementById("demoSub2").textContent = ar ? "مفصول عن الأزرار ولا يغطي المحتوى" : "Keeps buttons clear and uncluttered";
-      document.getElementById("demoTag2").textContent = ar ? "تجريبي" : "TEST AD";
+      document.getElementById("adLabel1").textContent = ar ? "خانة إعلانية تجريبية #1" : "Demo Ad Slot #1";
+      document.getElementById("adLabel2").textContent = ar ? "خانة إعلانية تجريبية #2" : "Demo Ad Slot #2";
+      document.getElementById("cycleAd1Btn").textContent = ar ? "إعلان تالي" : "Next Demo";
+      document.getElementById("cycleAd2Btn").textContent = ar ? "إعلان تالي" : "Next Demo";
+      document.getElementById("openAd1Btn").textContent = ar ? "معاينة" : "Preview";
+      document.getElementById("openAd2Btn").textContent = ar ? "معاينة" : "Preview";
       document.getElementById("logH").textContent = ar ? "سجل العمليات" : "Activity Log";
+      renderDemoAds();
       updateSliderUI();
       updateGameHint();
       updateGameScoreLabel();
